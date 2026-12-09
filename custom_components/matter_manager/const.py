@@ -1,10 +1,10 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): bcd6cd02af78ff4a0fa3eba241cfca792674f9368ef7cb37e829302b03e65847
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 94829e2bae1f54fdd5c28f07dc9f1bb009bb7c4ce706d7e69d3fde7929fb1caf
 """Konstanten für Matter Manager."""
 
 from datetime import timedelta
 
 DOMAIN = "matter_manager"
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 
 CONF_URL = "url"
 CONF_SIDEBAR_ENABLED = "sidebar_enabled"
@@ -80,3 +80,24 @@ GITHUB_API_RELEASES = f"https://api.github.com/repos/{GITHUB_REPO}/releases?per_
 GITHUB_API_TAGS = f"https://api.github.com/repos/{GITHUB_REPO}/tags?per_page=30"
 GITHUB_RELEASES_URL = f"https://github.com/{GITHUB_REPO}/releases"
 APP_UPDATE_CHECK_INTERVAL = timedelta(hours=12)
+
+# Links von „Meine smarte Welt“ (Einrichtung, Optionen, Karte, README)
+YOUTUBE_SUBSCRIBE_URL = "https://www.youtube.com/@meinesmartewelt?sub_confirmation=1"
+SUPPORT_URL = "https://meinesmartewelt.de/linktree"
+FEEDBACK_URL = "https://feedback.meinesmartewelt.de/"
+
+# Experimentelle Funktionen (seit 1.3.0, Regelwerk Teil C): noch nicht von Thorsten an echter
+# Hardware bestätigt. Sie sind aktiv und tragen in der Karte das Badge „Experimentell“.
+# Schlüsselgleich mit EXPERIMENTAL in der Karte und mit EXPERIMENTELL.md.
+EXPERIMENTAL_FEATURES: dict[str, str] = {
+    "network_map": "1.2.0",
+    "functions": "1.0.3",
+    "device_images": "1.0.3",
+    "bindings": "1.0.1",
+    "commission": "1.0.1",
+    "share_fabric": "1.0.1",
+    "remove_fabric": "1.0.1",
+    "notification_center": "1.1.0",
+    "sidebar_panel": "1.1.1",
+    "serbian": "1.3.0",
+}

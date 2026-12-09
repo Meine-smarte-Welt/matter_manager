@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Matter Manager",
-        "description": "Conecta el gestor con tu Matter Server (python-matter-server). La dirección se toma de la integración Matter cuando es posible.",
+        "description": "Conecta el gestor con tu Matter Server (python-matter-server). La dirección se toma de la integración Matter cuando es posible.\n\n❤️ ¿Te gusta Matter Manager? [Suscríbete en YouTube]({youtube}) · [Apoya a Meine smarte Welt]({linktree})",
         "data": {
           "url": "Dirección del Matter Server",
           "low_battery_threshold": "Umbral de “batería baja” (%)"
@@ -36,15 +36,15 @@
     "step": {
       "init": {
         "title": "Matter Manager – Ajustes",
-        "description": "Versión instalada: **{version}**\n\n{update_info}",
+        "description": "Versión instalada: **{version}**\n\n{update_info}\n\n❤️ ¿Te gusta Matter Manager? [Suscríbete en YouTube]({youtube}) · [Apoya a Meine smarte Welt]({linktree})",
         "data": {
           "low_battery_threshold": "Umbral de “batería baja” (%)",
           "critical_battery_threshold": "Umbral de “batería crítica” (%)",
           "fire_events": "Activar eventos de Home Assistant",
-          "sidebar_enabled": "Mostrar la entrada en la barra lateral",
+          "sidebar_enabled": "Mostrar la entrada en la barra lateral (experimental)",
           "sidebar_title": "Nombre en la barra lateral",
-          "nc_enabled": "Enviar mensajes al Notification Center",
-          "nc_types": "Tipos de mensajes que se envían"
+          "nc_enabled": "Enviar mensajes al Notification Center (experimental)",
+          "nc_types": "Tipos de mensajes que se envían (experimental)"
         },
         "data_description": {
           "critical_battery_threshold": "Debe ser menor o igual que el umbral de “batería baja”.",

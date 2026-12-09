@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Matter Manager",
-        "description": "Connects the manager to your Matter Server (python-matter-server). The address is taken from the Matter integration when possible.",
+        "description": "Connects the manager to your Matter Server (python-matter-server). The address is taken from the Matter integration when possible.\n\n❤️ Like Matter Manager? [Subscribe on YouTube]({youtube}) · [Support Meine smarte Welt]({linktree})",
         "data": {
           "url": "Matter Server address",
           "low_battery_threshold": "Threshold for “low battery” (%)"
@@ -36,15 +36,15 @@
     "step": {
       "init": {
         "title": "Matter Manager – settings",
-        "description": "Installed version: **{version}**\n\n{update_info}",
+        "description": "Installed version: **{version}**\n\n{update_info}\n\n❤️ Like Matter Manager? [Subscribe on YouTube]({youtube}) · [Support Meine smarte Welt]({linktree})",
         "data": {
           "low_battery_threshold": "Threshold for “low battery” (%)",
           "critical_battery_threshold": "Threshold for “critical battery” (%)",
           "fire_events": "Fire Home Assistant events",
-          "sidebar_enabled": "Show entry in the sidebar",
+          "sidebar_enabled": "Show entry in the sidebar (experimental)",
           "sidebar_title": "Sidebar name",
-          "nc_enabled": "Send messages to the Notification Center",
-          "nc_types": "Message types to send"
+          "nc_enabled": "Send messages to the Notification Center (experimental)",
+          "nc_types": "Message types to send (experimental)"
         },
         "data_description": {
           "critical_battery_threshold": "Must be less than or equal to the “low battery” threshold.",

@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Matter Manager",
-        "description": "Verbindet den Manager mit deinem Matter Server (python-matter-server). Die Adresse wird, wenn möglich, von der Matter-Integration übernommen.",
+        "description": "Verbindet den Manager mit deinem Matter Server (python-matter-server). Die Adresse wird, wenn möglich, von der Matter-Integration übernommen.\n\n❤️ Gefällt dir der Matter Manager? [YouTube-Kanal abonnieren]({youtube}) · [Meine smarte Welt unterstützen]({linktree})",
         "data": {
           "url": "Adresse des Matter Servers",
           "low_battery_threshold": "Schwelle für „Batterie niedrig“ (%)"
@@ -36,15 +36,15 @@
     "step": {
       "init": {
         "title": "Matter Manager – Einstellungen",
-        "description": "Installierte Version: **{version}**\n\n{update_info}",
+        "description": "Installierte Version: **{version}**\n\n{update_info}\n\n❤️ Gefällt dir der Matter Manager? [YouTube-Kanal abonnieren]({youtube}) · [Meine smarte Welt unterstützen]({linktree})",
         "data": {
           "low_battery_threshold": "Schwelle für „Batterie niedrig“ (%)",
           "critical_battery_threshold": "Schwelle für „Batterie kritisch“ (%)",
           "fire_events": "Home-Assistant-Ereignisse auslösen",
-          "sidebar_enabled": "Eintrag in der Seitenleiste anzeigen",
+          "sidebar_enabled": "Eintrag in der Seitenleiste anzeigen (experimentell)",
           "sidebar_title": "Name in der Seitenleiste",
-          "nc_enabled": "Meldungen an das Notification Center senden",
-          "nc_types": "Gesendete Meldungsarten"
+          "nc_enabled": "Meldungen an das Notification Center senden (experimentell)",
+          "nc_types": "Gesendete Meldungsarten (experimentell)"
         },
         "data_description": {
           "critical_battery_threshold": "Muss kleiner oder gleich der Schwelle für „Batterie niedrig“ sein.",

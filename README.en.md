@@ -1,4 +1,12 @@
-<h2 align="center"><a href="README.md">🇩🇪 Deutsch</a>&nbsp;&nbsp;·&nbsp;&nbsp;🇬🇧 <b>[ English ]</b>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="README.nl.md">🇳🇱 Nederlands</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="README.fr.md">🇫🇷 Français</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="README.es.md">🇪🇸 Español</a></h2>
+| [🇩🇪<br>**Deutsch**](README.md) | 🇬🇧<br>**English** | [🇳🇱<br>**Nederlands**](README.nl.md) | [🇫🇷<br>**Français**](README.fr.md) | [🇪🇸<br>**Español**](README.es.md) | [🇷🇸<br>**Српски**](README.sr.md) |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+
+[![Subscribe on YouTube](https://img.shields.io/badge/YouTube-Subscribe-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@meinesmartewelt?sub_confirmation=1)
+[![Facebook](https://img.shields.io/badge/Facebook-Follow-1877F2?logo=facebook&logoColor=white)](https://www.facebook.com/meinesmartewelt)
+[![Instagram](https://img.shields.io/badge/Instagram-Follow-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/meinesmartewelt)
+[![TikTok](https://img.shields.io/badge/TikTok-Follow-000000?logo=tiktok&logoColor=white)](https://www.tiktok.com/@meinesmartewelt)
+[![Blog](https://img.shields.io/badge/Blog-Read-3b6642)](https://meinesmartewelt.de)
+[![Support](https://img.shields.io/badge/Support-Linktree-ed8c2a)](https://meinesmartewelt.de/linktree)
 
 <p align="center"><img src="https://raw.githubusercontent.com/Meine-smarte-Welt/matter_manager/main/docs/images/matter-manager-banner.webp" alt="Matter Manager" width="420"></p>
 
@@ -21,6 +29,7 @@ Manage Matter devices without leaving Home Assistant: devices, batteries, firmwa
 
 ## Contents
 
+- [New in 1.3.0](#new-in-130)
 - [Features](#features)
 - [Requirements](#requirements)
 - [Installation](#installation)
@@ -33,10 +42,22 @@ Manage Matter devices without leaving Home Assistant: devices, batteries, firmwa
 - [Version display and update notice](#version-display-and-update-notice)
 - [Integration settings](#integration-settings)
 - [Security](#security)
+- [Experimental features and feedback](#experimental-features-and-feedback)
+- [Privacy](#privacy)
 - [Known limitations](#known-limitations)
 - [Troubleshooting](#troubleshooting)
 - [Version history](#version-history)
 - [File integrity](#file-integrity-hash-comments)
+
+## New in 1.3.0
+
+- **Feedback right from the card:** Every feature that is not confirmed yet carries the orange **“Experimental”** badge. Hover over it (tap on a phone): **✓** = works, **✕** = report a problem. After your feedback the badge disappears at that spot – until the next version.
+- **“Settings” category** (formerly “Server”, still the gear): adds the **Feedback and wishes** section with “Give feedback”, “Request a feature”, the list of all experimental features and the **“Meine smarte Welt”** section. The keys `show_bridge`, `color_icon_bridge` and `default_tab: bridge` stay unchanged.
+- **Serbian** (Latin and Cyrillic) in integration, card and Notification Center texts – contributed in pull request #9, thank you! Plus a short Serbian version of this README.
+- **Notification Center off by default:** nothing is sent until you turn it on under **Settings → Notification Center** or in the **Configure** dialog. If you never touched the switch before, turn it on once.
+- **Fixed:** With Serbian (Latin) the card showed Cyrillic because the language tag `sr-Latn` was shortened to `sr`.
+- Setup and **Configure** show a short note about the YouTube subscription and “Support”.
+- Only tested with simulated data and in a headless browser, not on real hardware.
 
 ## Features
 
@@ -51,7 +72,7 @@ The card has eight categories in an icon bar (icons only below roughly 480 px ca
 | **Fabrics** | Ecosystems (Apple Home, Google Home, Alexa, …) the devices are connected to; remove the connection to a foreign ecosystem |
 | **Bindings** | Overview of all device links; unbind; re-bind in the device popup |
 | **Network** | Network map (new in 1.2.0): **Thread** (leader, routers, external routers such as border routers, end devices with signal in dBm), **Wi-Fi** (by access point) and **Ethernet**, with zoom, drag and connection lists; tapping a node opens the device popup. Built from the diagnostic data the Matter server already knows – no extra requests are sent to devices |
-| **Server** (gear) | **App version** (integration and card, with a colored notice for a new version), Matter Server status, add device (setup code), fabric label, reconnect, event log, Notification Center (optional) |
+| **Settings** (gear, “Server” up to 1.2.0) | **App version** (integration and card, with a colored notice for a new version), Matter Server status, add device (setup code), fabric label, reconnect, event log, Notification Center (optional), **Feedback and wishes** with the list of all experimental features and “Meine smarte Welt” |
 
 **Device popup** (tap a row) with accordion sections: Information · Comment (editable) · Rename (with a list of the affected HA entities) · Firmware · Bindings · Functions · Entities (copy to the clipboard for automations and scripts) · Fabrics (incl. sharing with another ecosystem) · Diagnostics (check reachability, re-interview) · Remove.
 
@@ -105,7 +126,7 @@ show_network: true             # category “Network” (network map)
 show_functions: true
 show_images: true             # device images (source: see "Device images")
 # image_base: /local/devices  # own image folder instead of zigbee2mqtt.io
-show_bridge: true             # category "Server"
+show_bridge: true             # category "Settings" (gear)
 default_tab: devices          # devices | battery | updates | functions | fabrics | bindings | network | bridge
 max_rows: 0                   # 0 = all, otherwise "show more"
 zoom: 1
@@ -187,7 +208,7 @@ actions:
 
 Matter Manager can send messages to the separate **Notification Center**, which collects them, sorts them by urgency and delivers them. The connection is **optional**: without the Notification Center nothing happens – no errors and no log messages. The transport is the Home Assistant event bus (interface “schema 1”, no MQTT). No credentials are sent.
 
-You control it under **Server (gear) → Notification Center** or in the **Configure** dialog: one main switch and one switch per message type, sorted by urgency (critical first). Default: everything on. Disabled types are not sent; open messages of that type are closed by the Notification Center itself. If the Notification Center is not installed, the switches stay usable and the card says so. With `read_only: true` the switches disappear.
+You control it under **Settings (gear) → Notification Center** or in the **Configure** dialog: one main switch and one switch per message type, sorted by urgency (critical first). Default: from 1.3.0 the main switch is **off** – you turn the Notification Center on in the settings. The message types are preselected (all on). Disabled types are not sent; open messages of that type are closed by the Notification Center itself. If the Notification Center is not installed, the switches stay usable and the card says so. With `read_only: true` the switches disappear.
 
 | Message type | Urgency | When | Closes |
 |---|---|---|---|
@@ -202,7 +223,7 @@ You control it under **Server (gear) → Notification Center** or in the **Confi
 Notes:
 
 - At startup only the **initial state** is reported (without push), afterwards exactly one message per state change. The existing battery thresholds from the options apply; there are no new thresholds.
-- Each message carries the device as its subject (so the Notification Center can filter per device later). The integration supplies the texts in five languages (German, English, Dutch, French, Spanish) once when registering.
+- Each message carries the device as its subject (so the Notification Center can filter per device later). The integration supplies the texts in seven languages (German, English, Dutch, French, Spanish, Serbian Cyrillic and Latin) once when registering.
 - The Home Assistant events `matter_manager_*` remain unchanged and independent.
 - **Test status:** The connection was tested against a simulated event bus and in a headless browser, **not against a real Notification Center and not on real hardware**.
 
@@ -212,7 +233,7 @@ Notes:
 
 ## Version display and update notice
 
-The installed version is shown in three places: in the card under **Server (gear) → App version**, at the top of the graphical card editor, and in the **Configure** dialog of the integration. At startup and every 12 hours afterwards the integration asks GitHub (`api.github.com`, latest release, falling back to the highest version tag) whether a newer version has been published. If there is one, it is highlighted: orange border and notice in the section, an orange “↑” on the gear icon, a warning box in the editor and a notice in the Configure dialog. The update itself is done via HACS as usual. **Check now** triggers the query immediately. If GitHub is not reachable, “Check not possible” is shown; the card keeps working unchanged.
+The installed version is shown in three places: in the card under **Settings (gear) → App version**, at the top of the graphical card editor, and in the **Configure** dialog of the integration. At startup and every 12 hours afterwards the integration asks GitHub (`api.github.com`, latest release, falling back to the highest version tag) whether a newer version has been published. If there is one, it is highlighted: orange border and notice in the section, an orange “↑” on the gear icon, a warning box in the editor and a notice in the Configure dialog. The update itself is done via HACS as usual. **Check now** triggers the query immediately. If GitHub is not reachable, “Check not possible” is shown; the card keeps working unchanged.
 
 If the card and integration versions differ (stale browser cache), this is also marked in orange.
 
@@ -228,9 +249,25 @@ All write actions (rename, comments, remove, toggling functions, firmware, bindi
 
 The Notification Center switches can only be changed over WebSocket by an **administrator**; the message type is checked against the list of known types. Messages contain only device names and values such as the battery level.
 
+## Experimental features and feedback
+
+All features are active – you don't have to switch anything on first. Whatever is not confirmed on real hardware yet carries the orange **“Experimental”** badge in the card, with a short note. The complete list with concrete test steps is in **[EXPERIMENTELL.md](EXPERIMENTELL.md)** (German) and in the card under **Settings → Feedback and wishes**.
+
+Does something work for you (or not)? Give feedback via **✓ / ✕** on the badge, open an [issue](https://github.com/Meine-smarte-Welt/matter_manager/issues) (with Home Assistant version, device and integration version, without credentials, IP addresses or names) or use the [ticket system](https://meinesmartewelt.de/meine-tickets) for individual help. Feedback does not automatically mark a feature as “tested” – that is decided after testing.
+
+## Privacy
+
+- **Feedback (since 1.3.0):** The card sends nothing on its own. **✓** first shows what will be sent (project, version, feature key, Home Assistant version) and sends it to `https://feedback.meinesmartewelt.de/` after “Send”. **✕**, “Give feedback” and “Request a feature” open the page feedback.meinesmartewelt.de in a popup – **the page only loads after a click**, and nothing is sent before “Submit”. No names, entity IDs, addresses or logs are sent automatically.
+- Which features you have already rated in this version is stored in your **Home Assistant user data** (key `matter_manager_feedback`, per user, on all devices) – not externally.
+- The links under “Meine smarte Welt” (YouTube, Facebook, Instagram, TikTok, GitHub, blog, tickets, support) only open in a new tab after a click.
+- The version check queries `api.github.com`; device images come from `zigbee2mqtt.io` (can be switched off, see [Features](#features)).
+
 ## Known limitations
 
-- **Version 1.2.0 has only been tested with simulated data and a simulated Matter server, not on real hardware.** It was developed against the documented WebSocket interface of python-matter-server.
+- **Version 1.3.0 was only tested with simulated data, a simulated Matter Server and a mock feedback page, not on real hardware.** It was developed against the documented WebSocket interface of python-matter-server. What is not confirmed yet is listed in [EXPERIMENTELL.md](EXPERIMENTELL.md).
+- **Feedback buttons:** the card detects that a problem report (✕) was submitted because the feedback page loads a second time after submitting. This was not tested against the real page feedback.meinesmartewelt.de.
+- **Serbian:** translation from pull request #9, not reviewed by me. New texts in 1.3.0 (experimental, feedback) and the short README are not reviewed by native speakers.
+- **“Settings” category:** appearance and showing/hiding categories remain in the graphical card editor, not in the tab itself.
 - **Network map:** The structure is an **approximation** from the neighbour tables (Thread) or the access point (Wi-Fi), not an exact route display, and has only been tested with simulated data – **untested on real hardware**. Routers appear on their best path to the leader. External routers (e.g. border routers from Apple or Google) only show up if they appear in a neighbour table. Sleepy end devices without a neighbour table end up under “Not assigned”. Matching a device to its Thread address requires the Matter server to deliver the interface hardware address (General Diagnostics).
 - **Notification Center:** The connection was only tested against a simulated event bus, not against a real Notification Center.
 - **Sidebar and search field:** The behavior of the search field (focus is kept while typing, no Home Assistant shortcuts) was checked in a headless Chromium, not on a phone and not in the Home Assistant app. The sidebar entry was not tested on a real Home Assistant.
@@ -248,7 +285,7 @@ The Notification Center switches can only be changed over WebSocket by an **admi
 ## Troubleshooting
 
 - **Card not found:** clear the browser cache; check under Settings → Dashboards → Resources whether `/matter_manager/…` exists (add manually in YAML mode).
-- **“Matter Server not connected”:** check the address under **Reconfigure**. The connection is re-established automatically; **Server → Maintenance → Reconnect** forces it immediately.
+- **“Matter Server not connected”:** check the address under **Reconfigure**. The connection is re-established automatically; **Settings → Maintenance → Reconnect** forces it immediately.
 - **“Matter Server version too old”:** update the Matter Server (API schema 8 or newer).
 - **No signal value:** only Wi-Fi and Thread devices report it; some devices do not provide it.
 - **“No connection to the integration”:** is the integration loaded? Is `entry_id` correct?
@@ -259,6 +296,7 @@ The Notification Center switches can only be changed over WebSocket by an **admi
 
 | Version | Change |
 |---|---|
+| **1.3.0** | New: **“Experimental”** badge with ✓/✕ on every feature not confirmed yet (disappears after feedback until the next version), **“Settings”** category (formerly “Server”) with “Give feedback”, “Request a feature”, list of all experimental features and “Meine smarte Welt”; **Serbian** Latin and Cyrillic (pull request #9, plus the correct text for “Matter Server unreachable”); subscribe and support note in setup and Configure; [EXPERIMENTELL.md](EXPERIMENTELL.md). Fixed: `sr-Latn` was shortened to `sr` in the card. Only tested with simulated data and in a headless browser, not on real hardware; Notification Center off by default. |
 | **1.2.0** | Fixed: **With many devices (tested with 97) the device list jumped back to the top every second**, so a device could not be picked by scrolling down. Cause: the card redrew itself completely on every message from the Matter server and pulled a previously used select field back into view with `focus()`. The card now only applies differences (as in Zigbee2MQTT Manager 1.3.1), redraws at most every 2 seconds and keeps scroll position and focus. New: category **Network** with a network map for Thread, Wi-Fi and Ethernet (zoom, drag, connection lists, `show_network`, `color_icon_network`); statistic chips **Thread** and **Wi-Fi** as filters. Tested only with simulated data and in a headless browser, not on real hardware |
 | **1.1.1** | New: **own sidebar entry** with a freely selectable name (default “Matter Manager”, up to 40 characters, can be disabled) in the Configure dialog; with several entries you no longer get two identical-looking entries. **Spanish** (integration, card, README). README with flags, screenshots and a link to the blog post. Fixed: in the search field of the device overview the card no longer replaces the input while typing – on a phone the keyboard no longer closes after every letter, on desktop the field keeps its focus; as a result the next letter no longer ends up in the Home Assistant shortcuts (“e” = entities). Only tested with simulated data and in a headless browser, not on real hardware |
 | **1.1.0** | New: **comments** in the device popup (editable, searchable, changeable by administrators only); optional connection to the **Notification Center** (interface “schema 1” over the event bus): message types server unreachable, device offline, battery critical/low, firmware update, new/removed device; main switch and a switch per message type in the card (Server → Notification Center) and in the Configure dialog, sorted by urgency. Fixed: typing in the card’s input fields (e.g. “e” in the name field) no longer triggers Home Assistant keyboard shortcuts such as the entity search. Changed: the device registry is queried without `device_registry.devices`, which is removed in Home Assistant 2027.9. Tested only with simulated data, not against a real Notification Center and not on real hardware |

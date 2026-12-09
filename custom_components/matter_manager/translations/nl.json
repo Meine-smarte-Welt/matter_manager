@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Matter Manager",
-        "description": "Verbindt de manager met je Matter Server (python-matter-server). Het adres wordt, indien mogelijk, overgenomen van de Matter-integratie.",
+        "description": "Verbindt de manager met je Matter Server (python-matter-server). Het adres wordt, indien mogelijk, overgenomen van de Matter-integratie.\n\n❤️ Vind je Matter Manager handig? [Abonneer op YouTube]({youtube}) · [Steun Meine smarte Welt]({linktree})",
         "data": {
           "url": "Adres van de Matter Server",
           "low_battery_threshold": "Drempel voor „batterij bijna leeg” (%)"
@@ -36,15 +36,15 @@
     "step": {
       "init": {
         "title": "Matter Manager – Instellingen",
-        "description": "Geïnstalleerde versie: **{version}**\n\n{update_info}",
+        "description": "Geïnstalleerde versie: **{version}**\n\n{update_info}\n\n❤️ Vind je Matter Manager handig? [Abonneer op YouTube]({youtube}) · [Steun Meine smarte Welt]({linktree})",
         "data": {
           "low_battery_threshold": "Drempel voor „batterij bijna leeg” (%)",
           "critical_battery_threshold": "Drempel voor „batterij kritiek” (%)",
           "fire_events": "Home Assistant-gebeurtenissen activeren",
-          "sidebar_enabled": "Item in de zijbalk tonen",
+          "sidebar_enabled": "Item in de zijbalk tonen (experimenteel)",
           "sidebar_title": "Naam in de zijbalk",
-          "nc_enabled": "Meldingen naar het Notification Center sturen",
-          "nc_types": "Te verzenden meldingstypen"
+          "nc_enabled": "Meldingen naar het Notification Center sturen (experimenteel)",
+          "nc_types": "Te verzenden meldingstypen (experimenteel)"
         },
         "data_description": {
           "critical_battery_threshold": "Moet kleiner dan of gelijk aan de drempel voor „batterij bijna leeg” zijn.",

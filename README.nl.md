@@ -1,4 +1,12 @@
-<h2 align="center"><a href="README.md">🇩🇪 Deutsch</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="README.en.md">🇬🇧 English</a>&nbsp;&nbsp;·&nbsp;&nbsp;🇳🇱 <b>[ Nederlands ]</b>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="README.fr.md">🇫🇷 Français</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="README.es.md">🇪🇸 Español</a></h2>
+| [🇩🇪<br>**Deutsch**](README.md) | [🇬🇧<br>**English**](README.en.md) | 🇳🇱<br>**Nederlands** | [🇫🇷<br>**Français**](README.fr.md) | [🇪🇸<br>**Español**](README.es.md) | [🇷🇸<br>**Српски**](README.sr.md) |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+
+[![Abonneer op YouTube](https://img.shields.io/badge/YouTube-Abonneren-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@meinesmartewelt?sub_confirmation=1)
+[![Facebook](https://img.shields.io/badge/Facebook-Volgen-1877F2?logo=facebook&logoColor=white)](https://www.facebook.com/meinesmartewelt)
+[![Instagram](https://img.shields.io/badge/Instagram-Volgen-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/meinesmartewelt)
+[![TikTok](https://img.shields.io/badge/TikTok-Volgen-000000?logo=tiktok&logoColor=white)](https://www.tiktok.com/@meinesmartewelt)
+[![Blog](https://img.shields.io/badge/Blog-Lezen-3b6642)](https://meinesmartewelt.de)
+[![Steunen](https://img.shields.io/badge/Steunen-Linktree-ed8c2a)](https://meinesmartewelt.de/linktree)
 
 <p align="center"><img src="https://raw.githubusercontent.com/Meine-smarte-Welt/matter_manager/main/docs/images/matter-manager-banner.webp" alt="Matter Manager" width="420"></p>
 
@@ -21,6 +29,7 @@ Beheer Matter-apparaten zonder Home Assistant te verlaten: apparaten, batterijen
 
 ## Inhoud
 
+- [Nieuw in 1.3.0](#nieuw-in-130)
 - [Functies](#functies)
 - [Vereisten](#vereisten)
 - [Installatie](#installatie)
@@ -33,10 +42,22 @@ Beheer Matter-apparaten zonder Home Assistant te verlaten: apparaten, batterijen
 - [Versieweergave en updatemelding](#versieweergave-en-updatemelding)
 - [Instellingen van de integratie](#instellingen-van-de-integratie)
 - [Beveiliging](#beveiliging)
+- [Experimentele functies en feedback](#experimentele-functies-en-feedback)
+- [Privacy](#privacy)
 - [Bekende beperkingen](#bekende-beperkingen)
 - [Problemen oplossen](#problemen-oplossen)
 - [Versiegeschiedenis](#versiegeschiedenis)
 - [Bestandsintegriteit](#bestandsintegriteit-hash-opmerkingen)
+
+## Nieuw in 1.3.0
+
+- **Feedback direct vanuit de kaart:** Elke functie die nog niet bevestigd is, draagt de oranje badge **„Experimenteel”**. Beweeg de muis erover (op de telefoon tikken): **✓** = werkt, **✕** = probleem melden. Na je feedback verdwijnt de badge op die plek – tot de volgende versie.
+- **Categorie „Instellingen”** (voorheen „Server”, nog steeds het tandwiel): nieuw is het onderdeel **Feedback en wensen** met „Feedback geven”, „Wens voorstellen”, de lijst van alle experimentele functies en het onderdeel **„Meine smarte Welt”**. De sleutels `show_bridge`, `color_icon_bridge` en `default_tab: bridge` blijven ongewijzigd.
+- **Servisch** (Latijns en Cyrillisch) in integratie, kaart en Notification Center-teksten – bijdrage uit pull request #9, bedankt! Plus een korte Servische versie van deze README.
+- **Notification Center standaard uit:** er wordt pas iets verzonden als je het aanzet onder **Instellingen → Notification Center** of in het dialoogvenster **Configureren**. Heb je de schakelaar nooit aangeraakt, zet hem dan één keer aan.
+- **Opgelost:** Bij Servisch (Latijns) toonde de kaart Cyrillisch, omdat de taaltag `sr-Latn` werd ingekort tot `sr`.
+- Instellen en **Configureren** tonen een korte verwijzing naar het YouTube-abonnement en „Steunen”.
+- Alleen getest met gesimuleerde gegevens en in een headless browser, niet op echte hardware.
 
 ## Functies
 
@@ -51,7 +72,7 @@ De kaart heeft acht categorieën in een pictogrammenbalk (onder ca. 480 px kaart
 | **Fabrics** | Ecosystemen (Apple Home, Google Home, Alexa, …) waarmee de apparaten verbonden zijn; verbinding met een extern ecosysteem verbreken |
 | **Bindings** | Overzicht van alle apparaatkoppelingen; loskoppelen; opnieuw koppelen in de apparaatpopup |
 | **Netwerk** | Netwerkkaart (nieuw in 1.2.0): **Thread** (leader, routers, externe routers zoals border routers, eindapparaten met signaal in dBm), **wifi** (per access point) en **Ethernet**, met zoom, slepen en verbindingslijsten; een tik op een knooppunt opent de apparaatpopup. Opgebouwd uit de diagnosegegevens die de Matter Server al kent – er worden geen extra verzoeken aan apparaten gestuurd |
-| **Server** (tandwiel) | **App-versie** (integratie en kaart, met een gekleurde melding bij een nieuwe versie), status van de Matter Server, apparaat toevoegen (setupcode), fabric-naam, opnieuw verbinden, gebeurtenissenlogboek, Notification Center (optioneel) |
+| **Instellingen** (tandwiel, t/m 1.2.0 „Server”) | **App-versie** (integratie en kaart, met een gekleurde melding bij een nieuwe versie), status van de Matter Server, apparaat toevoegen (setupcode), fabric-naam, opnieuw verbinden, gebeurtenissenlogboek, Notification Center (optioneel), **Feedback en wensen** met de lijst van alle experimentele functies en „Meine smarte Welt” |
 
 **Apparaatpopup** (tik op een rij) met accordeonsecties: Informatie · Opmerking (bewerkbaar) · Hernoemen (met lijst van de betrokken HA-entiteiten) · Firmware · Bindings · Functies · Entiteiten (kopiëren naar het klembord voor automatiseringen en scripts) · Fabrics (incl. delen met een ander ecosysteem) · Diagnose (bereikbaarheid controleren, opnieuw uitlezen) · Verwijderen.
 
@@ -105,7 +126,7 @@ show_network: true             # categorie „Netwerk” (netwerkkaart)
 show_functions: true
 show_images: true             # apparaatafbeeldingen (bron: zie „Apparaatafbeeldingen”)
 # image_base: /local/apparaten  # eigen afbeeldingenmap i.p.v. zigbee2mqtt.io
-show_bridge: true             # categorie „Server”
+show_bridge: true             # categorie „Instellingen” (tandwiel)
 default_tab: devices          # devices | battery | updates | functions | fabrics | bindings | network | bridge
 max_rows: 0                   # 0 = alle, anders „meer tonen”
 zoom: 1
@@ -187,7 +208,7 @@ actions:
 
 Matter Manager kan meldingen sturen naar het afzonderlijke **Notification Center**. Dat verzamelt ze, sorteert ze op urgentie en bezorgt ze. De koppeling is **optioneel**: zonder Notification Center gebeurt er niets – geen fouten en geen logmeldingen. Het transport is de Home Assistant-eventbus (interface “schema 1”, geen MQTT). Er worden geen inloggegevens verzonden.
 
-Je bedient dit onder **Server (tandwiel) → Notification Center** of in het dialoogvenster **Configureren**: één hoofdschakelaar en een schakelaar per meldingstype, gesorteerd op urgentie (kritiek eerst). Standaard: alles aan. Uitgeschakelde typen worden niet verzonden; openstaande meldingen van dat type sluit het Notification Center zelf. Is het Notification Center niet geïnstalleerd, dan blijven de schakelaars bruikbaar en meldt de kaart dat. Met `read_only: true` verdwijnen de schakelaars.
+Je bedient dit onder **Instellingen (tandwiel) → Notification Center** of in het dialoogvenster **Configureren**: één hoofdschakelaar en een schakelaar per meldingstype, gesorteerd op urgentie (kritiek eerst). Standaard: vanaf 1.3.0 staat de hoofdschakelaar **uit** – je zet het Notification Center aan in de instellingen. De meldingstypen zijn voorgeselecteerd (alle aan). Uitgeschakelde typen worden niet verzonden; openstaande meldingen van dat type sluit het Notification Center zelf. Is het Notification Center niet geïnstalleerd, dan blijven de schakelaars bruikbaar en meldt de kaart dat. Met `read_only: true` verdwijnen de schakelaars.
 
 | Meldingstype | Urgentie | Wanneer | Sluit |
 |---|---|---|---|
@@ -202,7 +223,7 @@ Je bedient dit onder **Server (tandwiel) → Notification Center** of in het dia
 Daarbij geldt:
 
 - Bij het starten wordt alleen de **beginstand** gemeld (zonder push), daarna precies één melding per toestandswijziging. De bestaande batterijdrempels uit de opties gelden; er zijn geen nieuwe drempels.
-- Elke melding bevat het apparaat als onderwerp (zodat het Notification Center later per apparaat kan filteren). De teksten in vijf talen (Nederlands, Duits, Engels, Frans, Spaans) levert de integratie eenmalig bij het aanmelden.
+- Elke melding bevat het apparaat als onderwerp (zodat het Notification Center later per apparaat kan filteren). De teksten in zeven talen (Nederlands, Duits, Engels, Frans, Spaans, Servisch Cyrillisch en Latijns) levert de integratie eenmalig bij het aanmelden.
 - De Home Assistant-gebeurtenissen `matter_manager_*` blijven ongewijzigd en onafhankelijk bestaan.
 - **Teststatus:** De koppeling is getest met een gesimuleerde eventbus en in een headless browser, **niet met een echt Notification Center en niet op echte hardware**.
 
@@ -212,7 +233,7 @@ Daarbij geldt:
 
 ## Versieweergave en updatemelding
 
-De geïnstalleerde versie staat op drie plekken: in de kaart onder **Server (tandwiel) → App-versie**, bovenaan in de grafische kaarteditor en in het dialoogvenster **Configureren** van de integratie. De integratie vraagt bij de start en daarna elke 12 uur aan GitHub (`api.github.com`, nieuwste release, anders de hoogste versietag) of er een nieuwere versie is gepubliceerd. Is die er, dan wordt dit gekleurd weergegeven: oranje rand en melding in de sectie, een oranje „↑” bij het tandwielpictogram, een waarschuwingsvak in de editor en een melding in het configuratiedialoogvenster. De update zelf gaat zoals gebruikelijk via HACS. Met **Nu controleren** start je de controle direct. Is GitHub niet bereikbaar, dan verschijnt „Controle niet mogelijk”; de kaart blijft gewoon werken.
+De geïnstalleerde versie staat op drie plekken: in de kaart onder **Instellingen (tandwiel) → App-versie**, bovenaan in de grafische kaarteditor en in het dialoogvenster **Configureren** van de integratie. De integratie vraagt bij de start en daarna elke 12 uur aan GitHub (`api.github.com`, nieuwste release, anders de hoogste versietag) of er een nieuwere versie is gepubliceerd. Is die er, dan wordt dit gekleurd weergegeven: oranje rand en melding in de sectie, een oranje „↑” bij het tandwielpictogram, een waarschuwingsvak in de editor en een melding in het configuratiedialoogvenster. De update zelf gaat zoals gebruikelijk via HACS. Met **Nu controleren** start je de controle direct. Is GitHub niet bereikbaar, dan verschijnt „Controle niet mogelijk”; de kaart blijft gewoon werken.
 
 Verschillen de versies van kaart en integratie (verouderde browsercache), dan wordt dat ook oranje gemarkeerd.
 
@@ -228,9 +249,25 @@ Alle schrijfacties (hernoemen, opmerkingen, verwijderen, functies schakelen, fir
 
 De schakelaars voor het Notification Center kunnen via WebSocket alleen door een **beheerder** worden gewijzigd; het meldingstype wordt gecontroleerd tegen de lijst van bekende typen. Meldingen bevatten alleen apparaatnamen en waarden zoals het batterijniveau.
 
+## Experimentele functies en feedback
+
+Alle functies zijn actief – je hoeft niets eerst in te schakelen. Wat nog niet op echte hardware bevestigd is, draagt in de kaart de oranje badge **„Experimenteel”** met een korte toelichting. De volledige lijst met concrete teststappen staat in **[EXPERIMENTELL.md](EXPERIMENTELL.md)** (Duits) en in de kaart onder **Instellingen → Feedback en wensen**.
+
+Werkt iets bij jou (of niet)? Geef feedback via **✓ / ✕** op de badge, open een [issue](https://github.com/Meine-smarte-Welt/matter_manager/issues) (met Home Assistant-versie, apparaat en integratieversie, zonder inloggegevens, IP-adressen of namen) of gebruik het [ticketsysteem](https://meinesmartewelt.de/meine-tickets) voor persoonlijke hulp. Feedback zet een functie niet automatisch op „getest” – dat wordt na de test besloten.
+
+## Privacy
+
+- **Feedback (sinds 1.3.0):** De kaart verstuurt niets uit zichzelf. **✓** toont eerst wat er verstuurd wordt (project, versie, functiesleutel, Home Assistant-versie) en verstuurt het na „Versturen” naar `https://feedback.meinesmartewelt.de/`. **✕**, „Feedback geven” en „Wens voorstellen” openen de pagina feedback.meinesmartewelt.de in een pop-up – **de pagina laadt pas na een klik**, verstuurd wordt pas met „Verzenden”. Er worden geen namen, entiteits-ID's, adressen of logs automatisch meegestuurd.
+- Welke functies je in deze versie al beoordeeld hebt, onthoudt de kaart in je **gebruikersgegevens van Home Assistant** (sleutel `matter_manager_feedback`, per gebruiker, op alle apparaten) – niet extern.
+- De links onder „Meine smarte Welt” (YouTube, Facebook, Instagram, TikTok, GitHub, blog, tickets, steunen) openen pas na een klik in een nieuw tabblad.
+- De versiecontrole vraagt `api.github.com` op; apparaatafbeeldingen komen van `zigbee2mqtt.io` (uit te schakelen, zie [Functies](#functies)).
+
 ## Bekende beperkingen
 
-- **Versie 1.2.0 is alleen getest met gesimuleerde gegevens en een gesimuleerde Matter-server, niet op echte hardware.** Ontwikkeld tegen de gedocumenteerde WebSocket-interface van python-matter-server.
+- **Versie 1.3.0 is alleen getest met gesimuleerde gegevens, een gesimuleerde Matter Server en een nagebootste feedbackpagina, niet op echte hardware.** Ontwikkeld tegen de gedocumenteerde WebSocket-interface van python-matter-server. Wat nog niet bevestigd is, staat in [EXPERIMENTELL.md](EXPERIMENTELL.md).
+- **Feedbackknoppen:** de kaart herkent dat een probleemmelding (✕) verstuurd is doordat de feedbackpagina na het verzenden een tweede keer laadt. Dit is niet getest tegen de echte pagina feedback.meinesmartewelt.de.
+- **Servisch:** vertaling uit pull request #9, niet door mij gecontroleerd. Nieuwe teksten in 1.3.0 (experimenteel, feedback) en de korte README zijn niet door moedertaalsprekers gecontroleerd.
+- **Categorie „Instellingen”:** weergave en het tonen/verbergen van categorieën blijven in de grafische kaarteditor, niet in het tabblad zelf.
 - **Netwerkkaart:** De structuur is een **benadering** uit de buurtabellen (Thread) of het access point (wifi), geen exacte routeweergave, en is alleen met gesimuleerde gegevens getest – **ongetest op echte hardware**. Routers verschijnen op hun beste pad naar de leader. Externe routers (bijv. border routers van Apple of Google) zie je alleen als ze in een buurtabel staan. Slapende eindapparaten zonder buurtabel komen onder „Niet toegewezen”. Het koppelen van een apparaat aan zijn Thread-adres vereist dat de Matter Server het hardwareadres van de interface levert (Algemene diagnose).
 - **Notification Center:** De koppeling is alleen getest met een gesimuleerde eventbus, niet met een echt Notification Center.
 - **Zijbalk en zoekveld:** Het gedrag van het zoekveld (focus blijft behouden tijdens het typen, geen sneltoetsen van Home Assistant) is gecontroleerd in een headless Chromium, niet op een telefoon en niet in de Home Assistant-app. Het zijbalkitem is niet getest op een echte Home Assistant.
@@ -248,7 +285,7 @@ De schakelaars voor het Notification Center kunnen via WebSocket alleen door een
 ## Problemen oplossen
 
 - **Kaart niet gevonden:** browsercache wissen; controleer onder Instellingen → Dashboards → Resources of `/matter_manager/…` bestaat (in YAML-modus handmatig toevoegen).
-- **„Matter Server niet verbonden”:** controleer het adres onder **Opnieuw configureren**. De verbinding wordt automatisch hersteld; met **Server → Onderhoud → Verbinding opnieuw opbouwen** forceer je dat direct.
+- **„Matter Server niet verbonden”:** controleer het adres onder **Opnieuw configureren**. De verbinding wordt automatisch hersteld; met **Instellingen → Onderhoud → Verbinding opnieuw opbouwen** forceer je dat direct.
 - **„Matter Server-versie te oud”:** werk de Matter Server bij (API-schema 8 of nieuwer).
 - **Geen signaalwaarde:** alleen wifi- en Thread-apparaten melden die; sommige apparaten leveren hem niet.
 - **„Geen verbinding met de integratie”:** is de integratie geladen? Klopt `entry_id`?
@@ -259,6 +296,7 @@ De schakelaars voor het Notification Center kunnen via WebSocket alleen door een
 
 | Versie | Wijziging |
 |---|---|
+| **1.3.0** | Nieuw: badge **„Experimenteel”** met ✓/✕ bij elke nog niet bevestigde functie (verdwijnt na feedback tot de volgende versie), categorie **„Instellingen”** (voorheen „Server”) met „Feedback geven”, „Wens voorstellen”, lijst van alle experimentele functies en „Meine smarte Welt”; **Servisch** Latijns en Cyrillisch (pull request #9, aangevuld met de juiste tekst voor „Matter Server niet bereikbaar”); verwijzing naar abonneren en steunen bij instellen en Configureren; [EXPERIMENTELL.md](EXPERIMENTELL.md). Opgelost: `sr-Latn` werd in de kaart ingekort tot `sr`. Alleen getest met gesimuleerde gegevens en in een headless browser, niet op echte hardware; Notification Center standaard uit. |
 | **1.2.0** | Opgelost: **Bij veel apparaten (getest met 97) sprong de apparatenlijst elke seconde terug naar boven**, zodat je niet door omlaag te scrollen een apparaat kon kiezen. Oorzaak: de kaart tekende zich bij elk bericht van de Matter Server volledig opnieuw en haalde een eerder gebruikt keuzeveld met `focus()` terug in beeld. Nu verwerkt de kaart alleen nog verschillen (zoals in Zigbee2MQTT Manager 1.3.1), tekent hoogstens elke 2 seconden en behoudt scrollpositie en focus. Nieuw: categorie **Netwerk** met netwerkkaart voor Thread, wifi en Ethernet (zoom, slepen, verbindingslijsten, `show_network`, `color_icon_network`); statistiekchips **Thread** en **Wifi** als filter. Alleen getest met gesimuleerde gegevens en in een headless browser, niet op echte hardware |
 | **1.1.1** | Nieuw: **eigen item in de zijbalk** met vrij te kiezen naam (standaard „Matter Manager”, maximaal 40 tekens, uit te schakelen) in het dialoogvenster Configureren; bij meerdere items zijn er zo geen twee gelijk ogende items meer. **Spaans** (integratie, kaart, README). README met vlaggen, schermafbeeldingen en link naar het blogbericht. Opgelost: in het zoekveld van het apparatenoverzicht vervangt de kaart het invoerveld niet meer tijdens het typen – op de telefoon sluit het toetsenbord niet meer na elke letter, op de desktop behoudt het veld de focus; zo komt de volgende letter ook niet meer bij de sneltoetsen van Home Assistant terecht („e” = entiteiten). Alleen getest met gesimuleerde gegevens en in een headless browser, niet op echte hardware |
 | **1.1.0** | Nieuw: **opmerkingen** in de apparaatpopup (bewerkbaar, doorzoekbaar, alleen door beheerders te wijzigen); optionele koppeling met het **Notification Center** (interface “schema 1” via de eventbus): meldingstypen server niet bereikbaar, apparaat offline, batterij kritiek/laag, firmware-update, nieuw/verwijderd apparaat; hoofdschakelaar en schakelaar per meldingstype in de kaart (Server → Notification Center) en in het dialoogvenster Configureren, gesorteerd op urgentie. Opgelost: tijdens het typen in invoervelden van de kaart (bijv. “e” in het naamveld) worden de sneltoetsen van Home Assistant, zoals het zoeken naar entiteiten, niet meer geactiveerd. Gewijzigd: de apparaatregistry wordt opgevraagd zonder `device_registry.devices`, dat vanaf Home Assistant 2027.9 vervalt. Alleen getest met gesimuleerde gegevens, niet met een echt Notification Center en niet op echte hardware |

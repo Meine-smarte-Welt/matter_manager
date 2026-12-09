@@ -1,4 +1,4 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 2b1d9b436a19c841757db271a1512c47143d2524d698cc1ae9d9bc65b5aff663
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): ca5daf457181abda7456f8400a3bdd2b9561ef18f415d67b4c8ab70c7f09a61c
 """Hält den Zustand des Matter Servers und sendet Befehle an Geräte."""
 
 from __future__ import annotations
@@ -53,7 +53,7 @@ from .const import (
 from .matter_client import MatterServerClient, MatterServerError
 from .network_map import build_topology
 from .nc_catalog import NC_CATALOG, NC_ICON, NC_TYPE_KEYS
-from .notification_bridge import OPT_ENABLED, OPT_TYPES, NotificationBridge
+from .notification_bridge import DEFAULT_NC_ENABLED, OPT_ENABLED, OPT_TYPES, NotificationBridge
 from .update_check import async_fetch_latest, is_newer, is_prerelease
 
 _LOGGER = logging.getLogger(__name__)
@@ -2336,7 +2336,7 @@ class MatterManager:
     def _nc_current_options(self) -> dict[str, Any]:
         chosen = self.entry.options.get(OPT_TYPES, {})
         return {
-            OPT_ENABLED: bool(self.entry.options.get(OPT_ENABLED, True)),
+            OPT_ENABLED: bool(self.entry.options.get(OPT_ENABLED, DEFAULT_NC_ENABLED)),
             OPT_TYPES: {
                 item["type"]: bool(chosen.get(item["type"], item.get("enabled_default", True)))
                 for item in NC_CATALOG

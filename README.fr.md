@@ -1,4 +1,12 @@
-<h2 align="center"><a href="README.md">🇩🇪 Deutsch</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="README.en.md">🇬🇧 English</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="README.nl.md">🇳🇱 Nederlands</a>&nbsp;&nbsp;·&nbsp;&nbsp;🇫🇷 <b>[ Français ]</b>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="README.es.md">🇪🇸 Español</a></h2>
+| [🇩🇪<br>**Deutsch**](README.md) | [🇬🇧<br>**English**](README.en.md) | [🇳🇱<br>**Nederlands**](README.nl.md) | 🇫🇷<br>**Français** | [🇪🇸<br>**Español**](README.es.md) | [🇷🇸<br>**Српски**](README.sr.md) |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+
+[![S'abonner sur YouTube](https://img.shields.io/badge/YouTube-S%27abonner-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@meinesmartewelt?sub_confirmation=1)
+[![Facebook](https://img.shields.io/badge/Facebook-Suivre-1877F2?logo=facebook&logoColor=white)](https://www.facebook.com/meinesmartewelt)
+[![Instagram](https://img.shields.io/badge/Instagram-Suivre-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/meinesmartewelt)
+[![TikTok](https://img.shields.io/badge/TikTok-Suivre-000000?logo=tiktok&logoColor=white)](https://www.tiktok.com/@meinesmartewelt)
+[![Blog](https://img.shields.io/badge/Blog-Lire-3b6642)](https://meinesmartewelt.de)
+[![Soutenir](https://img.shields.io/badge/Soutenir-Linktree-ed8c2a)](https://meinesmartewelt.de/linktree)
 
 <p align="center"><img src="https://raw.githubusercontent.com/Meine-smarte-Welt/matter_manager/main/docs/images/matter-manager-banner.webp" alt="Matter Manager" width="420"></p>
 
@@ -21,6 +29,7 @@ Gérer les appareils Matter sans quitter Home Assistant : appareils, batteries, 
 
 ## Sommaire
 
+- [Nouveautés de la 1.3.0](#nouveautés-de-la-130)
 - [Fonctionnalités](#fonctionnalités)
 - [Prérequis](#prérequis)
 - [Installation](#installation)
@@ -33,10 +42,22 @@ Gérer les appareils Matter sans quitter Home Assistant : appareils, batteries, 
 - [Affichage de la version et avis de mise à jour](#affichage-de-la-version-et-avis-de-mise-à-jour)
 - [Paramètres de l'intégration](#paramètres-de-lintégration)
 - [Sécurité](#sécurité)
+- [Fonctions expérimentelles et retours](#fonctions-expérimentelles-et-retours)
+- [Confidentialité](#confidentialité)
 - [Limitations connues](#limitations-connues)
 - [Dépannage](#dépannage)
 - [Historique des versions](#historique-des-versions)
 - [Intégrité des fichiers](#intégrité-des-fichiers-commentaires-de-hachage)
+
+## Nouveautés de la 1.3.0
+
+- **Retour directement depuis la carte :** chaque fonction pas encore confirmée porte le badge orange **« Expérimental »**. Survole-le avec la souris (touche-le sur mobile) : **✓** = fonctionne, **✕** = signaler un problème. Après ton retour, le badge disparaît à cet endroit – jusqu'à la prochaine version.
+- **Catégorie « Paramètres »** (anciennement « Serveur », toujours la roue dentée) : nouvelle section **Retour et souhaits** avec « Donner un retour », « Proposer une idée », la liste de toutes les fonctions expérimentales et la section **« Meine smarte Welt »**. Les clés `show_bridge`, `color_icon_bridge` et `default_tab: bridge` restent inchangées.
+- **Serbe** (latin et cyrillique) dans l'intégration, la carte et les textes du Notification Center – contribution de la pull request #9, merci ! Plus une version courte de ce README en serbe.
+- **Notification Center désactivé par défaut :** rien n'est envoyé tant que tu ne l'actives pas sous **Paramètres → Notification Center** ou dans la boîte de dialogue **Configurer**. Si tu n'as jamais touché l'interrupteur, active-le une fois.
+- **Corrigé :** en serbe (latin), la carte affichait le cyrillique, car la balise de langue `sr-Latn` était raccourcie en `sr`.
+- La configuration et **Configurer** affichent une courte note sur l'abonnement YouTube et « Soutenir ».
+- Testé uniquement avec des données simulées et dans un navigateur headless, pas sur du matériel réel.
 
 ## Fonctionnalités
 
@@ -51,7 +72,7 @@ La carte comporte huit catégories dans une barre d'icônes (sous environ 480 px
 | **Fabrics** | Écosystèmes (Apple Home, Google Home, Alexa, …) auxquels les appareils sont connectés ; dissocier la connexion à un écosystème tiers |
 | **Bindings** | Aperçu de toutes les liaisons d'appareils ; dissocier ; relier à nouveau dans la fenêtre de l'appareil |
 | **Réseau** | Carte du réseau (nouveau en 1.2.0) : **Thread** (leader, routeurs, routeurs externes comme les border routers, appareils terminaux avec signal en dBm), **Wi-Fi** (par point d'accès) et **Ethernet**, avec zoom, glisser et listes de connexions ; un appui sur un nœud ouvre la fenêtre de l'appareil. Construite à partir des données de diagnostic que le Matter Server connaît déjà – aucune requête supplémentaire n'est envoyée aux appareils |
-| **Serveur** (engrenage) | **Version de l'application** (intégration et carte, avec un avis coloré lors d'une nouvelle version), statut du Matter Server, ajouter un appareil (code d'installation), libellé du fabric, reconnecter, journal des événements, Notification Center (optionnel) |
+| **Paramètres** (engrenage, « Serveur » jusqu'à 1.2.0) | **Version de l'application** (intégration et carte, avec un avis coloré lors d'une nouvelle version), statut du Matter Server, ajouter un appareil (code d'installation), libellé du fabric, reconnecter, journal des événements, Notification Center (optionnel), **Retour et souhaits** avec la liste des fonctions expérimentales et « Meine smarte Welt » |
 
 **Fenêtre de l'appareil** (appui sur une ligne) avec sections en accordéon : Informations · Commentaire (modifiable) · Renommer (avec la liste des entités HA concernées) · Firmware · Bindings · Fonctions · Entités (copie dans le presse-papiers pour automatisations et scripts) · Fabrics (y compris le partage avec un autre écosystème) · Diagnostic (vérifier la disponibilité, réinterroger) · Supprimer.
 
@@ -105,7 +126,7 @@ show_network: true             # catégorie « Réseau » (carte du réseau)
 show_functions: true
 show_images: true             # images d'appareils (source : voir « Images d'appareils »)
 # image_base: /local/appareils  # dossier d'images propre au lieu de zigbee2mqtt.io
-show_bridge: true             # catégorie « Serveur »
+show_bridge: true             # catégorie « Paramètres » (engrenage)
 default_tab: devices          # devices | battery | updates | functions | fabrics | bindings | network | bridge
 max_rows: 0                   # 0 = tout, sinon « afficher plus »
 zoom: 1
@@ -187,7 +208,7 @@ actions:
 
 Matter Manager peut envoyer des messages au **Notification Center**, un composant séparé qui les collecte, les trie par urgence et les distribue. La liaison est **optionnelle** : sans Notification Center, il ne se passe rien – ni erreur ni message dans le journal. Le transport est le bus d'événements de Home Assistant (interface « schéma 1 », pas de MQTT). Aucun identifiant n'est envoyé.
 
-Tu règles cela sous **Serveur (roue dentée) → Notification Center** ou dans la boîte de dialogue **Configurer** : un interrupteur principal et un interrupteur par type de message, triés par urgence (critique d'abord). Par défaut : tout est activé. Les types désactivés ne sont pas envoyés ; le Notification Center ferme lui-même les messages ouverts de ce type. Si le Notification Center n'est pas installé, les interrupteurs restent utilisables et la carte l'indique. Avec `read_only: true`, les interrupteurs disparaissent.
+Tu règles cela sous **Paramètres (roue dentée) → Notification Center** ou dans la boîte de dialogue **Configurer** : un interrupteur principal et un interrupteur par type de message, triés par urgence (critique d'abord). Par défaut : depuis 1.3.0, l'interrupteur principal est **désactivé** – tu actives le Notification Center dans les paramètres. Les types de messages sont présélectionnés (tous activés). Les types désactivés ne sont pas envoyés ; le Notification Center ferme lui-même les messages ouverts de ce type. Si le Notification Center n'est pas installé, les interrupteurs restent utilisables et la carte l'indique. Avec `read_only: true`, les interrupteurs disparaissent.
 
 | Type de message | Urgence | Quand | Se ferme |
 |---|---|---|---|
@@ -202,7 +223,7 @@ Tu règles cela sous **Serveur (roue dentée) → Notification Center** ou dans 
 À noter :
 
 - Au démarrage, seul l'**état initial** est signalé (sans push), puis exactement un message par changement d'état. Les seuils de batterie existants des options s'appliquent ; il n'y a pas de nouveaux seuils.
-- Chaque message porte l'appareil comme sujet (pour que le Notification Center puisse plus tard filtrer par appareil). L'intégration fournit les textes en cinq langues (allemand, anglais, néerlandais, français, espagnol) une seule fois lors de l'enregistrement.
+- Chaque message porte l'appareil comme sujet (pour que le Notification Center puisse plus tard filtrer par appareil). L'intégration fournit les textes en sept langues (serbe cyrillique et latin, allemand, anglais, néerlandais, français, espagnol) une seule fois lors de l'enregistrement.
 - Les événements Home Assistant `matter_manager_*` restent inchangés et indépendants.
 - **État des tests :** La liaison a été testée avec un bus d'événements simulé et dans un navigateur sans interface, **pas avec un vrai Notification Center ni sur du matériel réel**.
 
@@ -212,7 +233,7 @@ Tu règles cela sous **Serveur (roue dentée) → Notification Center** ou dans 
 
 ## Affichage de la version et avis de mise à jour
 
-La version installée figure à trois endroits : dans la carte sous **Serveur (engrenage) → Version de l'application**, en haut de l'éditeur graphique de la carte et dans la boîte de dialogue **Configurer** de l'intégration. L'intégration interroge GitHub au démarrage puis toutes les 12 heures (`api.github.com`, dernière version publiée, à défaut le tag de version le plus élevé) pour savoir si une version plus récente a été publiée. Si c'est le cas, cela est mis en évidence par une couleur : bordure orange et avis dans la section, un « ↑ » orange sur l'icône d'engrenage, un encadré d'avertissement dans l'éditeur et un avis dans la boîte de dialogue Configurer. La mise à jour elle-même se fait comme d'habitude via HACS. **Vérifier maintenant** déclenche immédiatement l'interrogation. Si GitHub est inaccessible, « Vérification impossible » s'affiche ; la carte continue de fonctionner normalement.
+La version installée figure à trois endroits : dans la carte sous **Paramètres (engrenage) → Version de l'application**, en haut de l'éditeur graphique de la carte et dans la boîte de dialogue **Configurer** de l'intégration. L'intégration interroge GitHub au démarrage puis toutes les 12 heures (`api.github.com`, dernière version publiée, à défaut le tag de version le plus élevé) pour savoir si une version plus récente a été publiée. Si c'est le cas, cela est mis en évidence par une couleur : bordure orange et avis dans la section, un « ↑ » orange sur l'icône d'engrenage, un encadré d'avertissement dans l'éditeur et un avis dans la boîte de dialogue Configurer. La mise à jour elle-même se fait comme d'habitude via HACS. **Vérifier maintenant** déclenche immédiatement l'interrogation. Si GitHub est inaccessible, « Vérification impossible » s'affiche ; la carte continue de fonctionner normalement.
 
 Si les versions de la carte et de l'intégration diffèrent (cache de navigateur obsolète), cela est également signalé en orange.
 
@@ -228,9 +249,25 @@ Toutes les actions d'écriture (renommer, commentaires, supprimer, commuter des 
 
 Les interrupteurs du Notification Center ne peuvent être modifiés par WebSocket que par un **administrateur** ; le type de message est vérifié par rapport à la liste des types connus. Les messages ne contiennent que des noms d'appareils et des valeurs comme le niveau de batterie.
 
+## Fonctions expérimentelles et retours
+
+Toutes les fonctions sont actives – tu n'as rien à activer d'abord. Ce qui n'est pas encore confirmé sur du matériel réel porte dans la carte le badge orange **« Expérimental »** avec une courte note. La liste complète avec des étapes de test concrètes se trouve dans **[EXPERIMENTELL.md](EXPERIMENTELL.md)** (en allemand) et dans la carte sous **Paramètres → Retour et souhaits**.
+
+Quelque chose fonctionne chez toi (ou pas) ? Donne ton retour via **✓ / ✕** sur le badge, ouvre une [issue](https://github.com/Meine-smarte-Welt/matter_manager/issues) (avec la version de Home Assistant, l'appareil et la version de l'intégration, sans identifiants, adresses IP ni noms) ou utilise le [système de tickets](https://meinesmartewelt.de/meine-tickets) pour une aide individuelle. Un retour ne marque pas automatiquement une fonction comme « testée » – cela est décidé après le test.
+
+## Confidentialité
+
+- **Retours (depuis 1.3.0) :** la carte n'envoie rien d'elle-même. **✓** montre d'abord ce qui sera envoyé (projet, version, clé de la fonction, version de Home Assistant) et l'envoie après « Envoyer » à `https://feedback.meinesmartewelt.de/`. **✕**, « Donner un retour » et « Proposer une idée » ouvrent la page feedback.meinesmartewelt.de dans une fenêtre – **la page ne se charge qu'après un clic**, et rien n'est envoyé avant « Envoyer » sur la page. Aucun nom, ID d'entité, adresse ni journal n'est envoyé automatiquement.
+- Les fonctions déjà évaluées dans cette version sont mémorisées dans tes **données utilisateur de Home Assistant** (clé `matter_manager_feedback`, par utilisateur, sur tous les appareils) – pas à l'extérieur.
+- Les liens sous « Meine smarte Welt » (YouTube, Facebook, Instagram, TikTok, GitHub, blog, tickets, soutenir) ne s'ouvrent dans un nouvel onglet qu'après un clic.
+- La vérification de version interroge `api.github.com` ; les images d'appareils viennent de `zigbee2mqtt.io` (désactivable, voir [Fonctionnalités](#fonctionnalités)).
+
 ## Limitations connues
 
-- **La version 1.2.0 n'a été testée qu'avec des données simulées et un serveur Matter simulé, pas sur du matériel réel.** Le développement s'est fait contre l'interface WebSocket documentée de python-matter-server.
+- **La version 1.3.0 n'a été testée qu'avec des données simulées, un Matter Server simulé et une page de retour factice, pas sur du matériel réel.** Développée selon l'interface WebSocket documentée de python-matter-server. Ce qui n'est pas encore confirmé figure dans [EXPERIMENTELL.md](EXPERIMENTELL.md).
+- **Boutons de retour :** la carte détecte qu'un signalement (✕) a été envoyé parce que la page de retour se recharge une seconde fois après l'envoi. Cela n'a pas été testé avec la vraie page feedback.meinesmartewelt.de.
+- **Serbe :** traduction de la pull request #9, non vérifiée par moi. Les nouveaux textes de la 1.3.0 (expérimental, retours) et le README court ne sont pas relus par des locuteurs natifs.
+- **Catégorie « Paramètres » :** l'apparence et l'affichage/masquage des catégories restent dans l'éditeur graphique de la carte, pas dans l'onglet lui-même.
 - **Carte du réseau :** La structure est une **approximation** issue des tables de voisins (Thread) ou du point d'accès (Wi-Fi), pas un affichage exact des routes, et n'a été testée qu'avec des données simulées – **non testée sur du matériel réel**. Les routeurs apparaissent sur leur meilleur chemin vers le leader. Les routeurs externes (p. ex. border routers d'Apple ou de Google) n'apparaissent que s'ils figurent dans une table de voisins. Les appareils terminaux en veille sans table de voisins sont classés sous « Non attribués ». L'association d'un appareil à son adresse Thread suppose que le Matter Server fournisse l'adresse matérielle de l'interface (diagnostic général).
 - **Notification Center :** La liaison n'a été testée qu'avec un bus d'événements simulé, pas avec un vrai Notification Center.
 - **Barre latérale et champ de recherche :** le comportement du champ de recherche (le focus est conservé pendant la saisie, pas de raccourcis de Home Assistant) a été vérifié dans un Chromium sans interface, pas sur un téléphone ni dans l'application Home Assistant. L'entrée de la barre latérale n'a pas été testée sur un vrai Home Assistant.
@@ -248,7 +285,7 @@ Les interrupteurs du Notification Center ne peuvent être modifiés par WebSocke
 ## Dépannage
 
 - **Carte introuvable :** vider le cache du navigateur ; vérifier sous Paramètres → Tableaux de bord → Ressources si `/matter_manager/…` est présent (à ajouter manuellement en mode YAML).
-- **« Matter Server non connecté » :** vérifier l'adresse sous **Reconfigurer**. La connexion est rétablie automatiquement ; avec **Serveur → Maintenance → Reconnecter**, vous pouvez la forcer immédiatement.
+- **« Matter Server non connecté » :** vérifier l'adresse sous **Reconfigurer**. La connexion est rétablie automatiquement ; avec **Paramètres → Maintenance → Reconnecter**, vous pouvez la forcer immédiatement.
 - **« Version du Matter Server trop ancienne » :** mettre à jour le Matter Server (schéma d'API 8 ou plus récent).
 - **Aucune valeur de signal :** seuls les appareils Wi-Fi et Thread la signalent ; certains appareils ne la fournissent pas.
 - **« Aucune connexion à l'intégration » :** l'intégration est-elle chargée ? `entry_id` est-il correct ?
@@ -259,6 +296,7 @@ Les interrupteurs du Notification Center ne peuvent être modifiés par WebSocke
 
 | Version | Modification |
 |---|---|
+| **1.3.0** | Nouveau : badge **« Expérimental »** avec ✓/✕ sur chaque fonction pas encore confirmée (disparaît après un retour jusqu'à la prochaine version), catégorie **« Paramètres »** (anciennement « Serveur ») avec « Donner un retour », « Proposer une idée », la liste des fonctions expérimentales et « Meine smarte Welt » ; **serbe** latin et cyrillique (pull request #9, avec le bon texte pour « Matter Server injoignable ») ; note abonnement et soutien dans la configuration et Configurer ; [EXPERIMENTELL.md](EXPERIMENTELL.md). Corrigé : `sr-Latn` était raccourci en `sr` dans la carte. Testé uniquement avec des données simulées et dans un navigateur headless, pas sur du matériel réel ; Notification Center désactivé par défaut. |
 | **1.2.0** | Corrigé : **avec de nombreux appareils (testé avec 97), la liste remontait en haut chaque seconde**, ce qui empêchait de choisir un appareil en faisant défiler vers le bas. Cause : la carte se redessinait entièrement à chaque message du Matter Server et ramenait dans la vue, via `focus()`, un champ de sélection utilisé auparavant. La carte n'applique désormais que les différences (comme dans Zigbee2MQTT Manager 1.3.1), se redessine au plus toutes les 2 secondes et conserve la position de défilement et le focus. Nouveau : catégorie **Réseau** avec carte du réseau pour Thread, Wi-Fi et Ethernet (zoom, glisser, listes de connexions, `show_network`, `color_icon_network`) ; puces de statistiques **Thread** et **Wi-Fi** comme filtres. Testé uniquement avec des données simulées et dans un navigateur headless, pas sur du matériel réel |
 | **1.1.1** | Nouveau : **entrée propre dans la barre latérale** avec un nom libre (par défaut « Matter Manager », 40 caractères maximum, désactivable) dans la boîte de dialogue Configurer ; avec plusieurs entrées, on n'obtient plus deux entrées identiques. **Espagnol** (intégration, carte, README). README avec drapeaux, captures d'écran et lien vers l'article de blog. Corrigé : dans le champ de recherche de la vue des appareils, la carte ne remplace plus le champ pendant la saisie – sur téléphone, le clavier ne se ferme plus après chaque lettre, sur ordinateur le champ garde le focus ; la lettre suivante n'atteint ainsi plus les raccourcis de Home Assistant (« e » = entités). Testé uniquement avec des données simulées et dans un navigateur sans interface, pas sur du matériel réel |
 | **1.1.0** | Nouveau : **commentaires** dans la fenêtre de l'appareil (modifiables, interrogeables, modifiables uniquement par les administrateurs) ; liaison optionnelle avec le **Notification Center** (interface « schéma 1 » via le bus d'événements) : types de messages serveur injoignable, appareil hors ligne, batterie critique/faible, mise à jour du firmware, appareil nouveau/supprimé ; interrupteur principal et interrupteur par type de message dans la carte (Serveur → Notification Center) et dans la boîte de dialogue Configurer, triés par urgence. Corrigé : la saisie dans les champs de la carte (p. ex. « e » dans le champ du nom) ne déclenche plus les raccourcis clavier de Home Assistant comme la recherche d'entités. Modifié : le registre des appareils est interrogé sans `device_registry.devices`, supprimé à partir de Home Assistant 2027.9. Testé uniquement avec des données simulées, pas avec un vrai Notification Center ni sur du matériel réel |
@@ -276,14 +314,16 @@ Les fichiers JSON n'ont pas de commentaires. Leurs hachages SHA-256 (sur le fich
 | Fichier | SHA-256 |
 |---|---|
 | `hacs.json` | `e719b176c5b44ea120e0d895d0719225612e43ab3ca6f462f98793383909ff5a` |
-| `custom_components/matter_manager/manifest.json` | `0fa4cc0d36ead960b4b9516a018926e2891cdcefa3035d8f9dd79a397dbf4fd2` |
-| `custom_components/matter_manager/strings.json` | `5b1273162c6c691c41cbbba724f52785b32601475f876836abcf3363e3eabb1c` |
+| `custom_components/matter_manager/manifest.json` | `282cd5f924f76286720cb9c445878d7af10a42fe8d7553903fd8be310dce4bbc` |
+| `custom_components/matter_manager/strings.json` | `1d3ee393f334edcface7600ae5a149c79bc2e26389aca076a53acfecaa6ccbf2` |
 | `custom_components/matter_manager/icons.json` | `6737652d58ff71ed9df9eecfde362f6a0f62d7b2b7243d985e1f06020e3c9eb5` |
-| `custom_components/matter_manager/translations/de.json` | `5b1273162c6c691c41cbbba724f52785b32601475f876836abcf3363e3eabb1c` |
-| `custom_components/matter_manager/translations/en.json` | `591158d30276bf36344f0fd85814b622bd7b87fb199398b5a2eb584475ede14c` |
-| `custom_components/matter_manager/translations/nl.json` | `202e981c21c580d0563cb02721bb7d84e527a201ea22355a26d32ee8fb237b23` |
-| `custom_components/matter_manager/translations/fr.json` | `2e5c09a969e4938f86bd111ca7176d87e29c5b45a6ed239ba5a18d205aa51321` |
-| `custom_components/matter_manager/translations/es.json` | `e7d913dd82fa025acd6c2d0491b70065b229c8168a50bfcf4d042af9750780cd` |
+| `custom_components/matter_manager/translations/de.json` | `1d3ee393f334edcface7600ae5a149c79bc2e26389aca076a53acfecaa6ccbf2` |
+| `custom_components/matter_manager/translations/en.json` | `c6443c453232bba8004ef7600657ef43d4b700be1af229f93b1f5bd9a5807af4` |
+| `custom_components/matter_manager/translations/nl.json` | `0971f5b1fe6281508a5658c77a2d535f10896281cf474f2560266ff84dd70e7d` |
+| `custom_components/matter_manager/translations/fr.json` | `eebd5865a31f96464e56e853cc659ca88e7cba3a425bfea911f11796bdd26f16` |
+| `custom_components/matter_manager/translations/es.json` | `f75a99ec006dfcf7d32a9754ef3e685115576bb97b7c907332870f712861e4d4` |
+| `custom_components/matter_manager/translations/sr.json` | `d98bd80c91c5a69ca4de6c846a4c65d535035b96ca3b92e8d63db3031eba6c0f` |
+| `custom_components/matter_manager/translations/sr-Latn.json` | `21b0179164efbd0dbedb72afb8c9f179c7087cb5abf015a5260f853f95ed0682` |
 
 ## Licence
 

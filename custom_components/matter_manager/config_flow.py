@@ -1,4 +1,4 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): a5ac3324052912cc7188be8df23eb4870552871a7b51caa76c2f3fdc2f3d4c92
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 278905e67777bd1478505d2e5c60d2dbc16a3c7afeaaa2f2acc3e259ad9c552d
 """Config Flow für Matter Manager."""
 
 from __future__ import annotations
@@ -37,11 +37,17 @@ from .const import (
     DEFAULT_URL,
     DOMAIN,
     SIDEBAR_TITLE_MAX,
+    SUPPORT_URL,
     VERSION,
+    YOUTUBE_SUBSCRIBE_URL,
 )
 from .matter_client import MatterConnectionError, MatterServerError, async_probe
 from .nc_catalog import NC_CATALOG, NC_TYPE_KEYS
-from .notification_bridge import OPT_ENABLED, OPT_TYPES
+from .notification_bridge import DEFAULT_NC_ENABLED, OPT_ENABLED, OPT_TYPES
+
+# Links für den Hinweis „Abonnieren und Unterstützen“ (Regelwerk Teil 0.13): nie in den
+# Übersetzungstexten, sondern immer als Platzhalter eingesetzt.
+LINK_PLACEHOLDERS = {"youtube": YOUTUBE_SUBSCRIBE_URL, "linktree": SUPPORT_URL}
 
 _BATTERY_VALIDATOR = vol.All(vol.Coerce(int), vol.Range(min=1, max=99))
 
@@ -127,6 +133,7 @@ class MatterManagerConfigFlow(ConfigFlow, domain=DOMAIN):
 
         return self.async_show_form(
             step_id="user",
+            description_placeholders=LINK_PLACEHOLDERS,
             data_schema=vol.Schema(
                 {
                     vol.Required(CONF_URL, default=default_url): str,
@@ -219,6 +226,7 @@ class MatterManagerOptionsFlow(OptionsFlow):
             description_placeholders={
                 "version": app.get("version") or VERSION,
                 "update_info": update_info,
+                **LINK_PLACEHOLDERS,
             },
             data_schema=vol.Schema(
                 {
@@ -245,7 +253,7 @@ class MatterManagerOptionsFlow(OptionsFlow):
                         default=opts.get(CONF_SIDEBAR_TITLE) or DEFAULT_SIDEBAR_TITLE,
                     ): str,
                     vol.Required(
-                        OPT_ENABLED, default=opts.get(OPT_ENABLED, True)
+                        OPT_ENABLED, default=opts.get(OPT_ENABLED, DEFAULT_NC_ENABLED)
                     ): bool,
                     vol.Required(OPT_TYPES, default=nc_enabled_types): SelectSelector(
                         SelectSelectorConfig(

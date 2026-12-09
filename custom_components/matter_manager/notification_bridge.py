@@ -1,4 +1,4 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 92a92c75fe1ebc345a644069f84b250c5f08a8b2dbbd29757fa514324e19194d
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 3d2b32dbae9de4f72b98480ca324f3ce748eb66ceda5fac5659a00028fc7da31
 """Brücke zum optionalen Notification Center (Schnittstelle Schema 1).
 
 Identisch in allen Integrationen. Nur aus dem Event-Loop aufrufen.
@@ -21,8 +21,10 @@ EVENT_REGISTER = "notification_center_register"
 EVENT_SYNC = "notification_center_sync"
 EVENT_PING = "notification_center_ping"
 SEVERITIES = ("critical", "warning", "info", "ok")
-LANGUAGES = ("de", "en", "nl", "fr", "es")
+LANGUAGES = ("de", "en", "nl", "fr", "es", "sr-Latn", "sr")
 OPT_ENABLED = "nc_enabled"
+# Ab 1.3.0 standardmäßig aus: wird in den Einstellungen eingeschaltet.
+DEFAULT_NC_ENABLED = False
 OPT_TYPES = "nc_types"
 
 StateProvider = Callable[[], dict[str, list[dict[str, Any]]]]
@@ -61,7 +63,7 @@ class NotificationBridge:
     # --- Zustand -----------------------------------------------------
     @property
     def master_enabled(self) -> bool:
-        return bool(self.entry.options.get(OPT_ENABLED, True))
+        return bool(self.entry.options.get(OPT_ENABLED, DEFAULT_NC_ENABLED))
 
     def type_enabled(self, type_: str) -> bool:
         item = self._catalog.get(type_)

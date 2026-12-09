@@ -1,4 +1,4 @@
-// SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): fe86667bd710cba8940b9ad25251ca0850075db6ed03ae499df8b93c41fd919c
+// SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): ea03803c409a76d907d6303e9ba4d2d57bd7ee4ce6c54f1b8ae5c4582fca231f
 /**
  * matter-manager-card
  * -------------------
@@ -20,8 +20,15 @@
  *   Bindings    - Übersicht, Anlegen und Lösen von Gerät-zu-Gerät-Verknüpfungen
  *   Netzwerk    - Netzwerkkarte (seit 1.2.0): Thread (Leader, Router, Endgeräte), WLAN (nach
  *                 Access Point) und Ethernet mit Zoom, Ziehen und Verbindungslisten
- *   Server      - Matter Server: Status, App-Version (mit Update-Hinweis),
- *                 Gerät hinzufügen, Optionen, Neu verbinden, Ereignisprotokoll
+ *   Einstellungen - (Zahnrad, bis 1.2.0 „Server“, Schlüssel weiterhin `bridge`)
+ *                 Matter Server: Status, App-Version (mit Update-Hinweis), Gerät
+ *                 hinzufügen, Optionen, Neu verbinden, Ereignisprotokoll; seit 1.3.0
+ *                 Rückmeldung und Wunsch, Liste aller experimentellen Funktionen
+ *                 und „Meine smarte Welt“
+ *
+ * Experimentelle Funktionen (Registry EXPERIMENTAL, schlüsselgleich mit
+ * EXPERIMENTAL_FEATURES in const.py) tragen das Badge „Experimentell“ mit
+ * grünem Haken und rotem Kreuz (Vorlage msw-rueckmeldung, Regelwerk 12 Teil 0).
  *
  * Jede Kategorie ist einzeln ein-/ausblendbar (show_* im Editor bzw. YAML).
  * Tippt man auf ein Gerät, öffnet sich ein Popup mit Akkordeon-Abschnitten:
@@ -42,7 +49,7 @@
  * Kartentyp: custom:matter-manager-card
  */
 
-const CARD_VERSION = "1.2.0";
+const CARD_VERSION = "1.3.0";
 // Höchstlänge eines Kommentars (muss zu COMMENT_MAX_LENGTH in const.py passen)
 const COMMENT_MAX = 1000;
 const RELEASES_URL = "https://github.com/Meine-smarte-Welt/matter_manager/releases";
@@ -286,7 +293,7 @@ const I18N = {
     connecting: "Verbinde …",
     error_generic: "Aktion fehlgeschlagen.",
     tab_devices: "Geräte", tab_battery: "Batterie", tab_updates: "Updates",
-    tab_fabrics: "Fabrics", tab_bindings: "Bindings", tab_bridge: "Server",
+    tab_fabrics: "Fabrics", tab_bindings: "Bindings", tab_bridge: "Einstellungen", sec_feedback: "Rückmeldung und Wunsch", exp_hint: "Diese Funktion ist noch nicht bestätigt. Funktioniert sie bei dir? Dann gib mir Rückmeldung.",
     chip_devices: "Geräte", chip_offline: "Offline", chip_low_battery: "Batterie niedrig", chip_updates: "Updates",
     search: "Name, Modell oder Node-ID suchen", sort: "Sortierung",
     sort_name_asc: "Name A–Z", sort_name_desc: "Name Z–A", sort_battery_asc: "Batterie (niedrig zuerst)",
@@ -411,7 +418,7 @@ const I18N = {
     connecting: "Connecting …",
     error_generic: "Action failed.",
     tab_devices: "Devices", tab_battery: "Battery", tab_updates: "Updates",
-    tab_fabrics: "Fabrics", tab_bindings: "Bindings", tab_bridge: "Server",
+    tab_fabrics: "Fabrics", tab_bindings: "Bindings", tab_bridge: "Settings", sec_feedback: "Feedback and wishes", exp_hint: "This feature is not confirmed yet. Does it work for you? Then please give feedback.",
     chip_devices: "Devices", chip_offline: "Offline", chip_low_battery: "Low battery", chip_updates: "Updates",
     search: "Search name, model or node ID", sort: "Sort",
     sort_name_asc: "Name A–Z", sort_name_desc: "Name Z–A", sort_battery_asc: "Battery (lowest first)",
@@ -530,7 +537,7 @@ const I18N = {
     connecting: "Verbinden …",
     error_generic: "Actie mislukt.",
     tab_devices: "Apparaten", tab_battery: "Batterij", tab_updates: "Updates",
-    tab_fabrics: "Fabrics", tab_bindings: "Bindings", tab_bridge: "Server",
+    tab_fabrics: "Fabrics", tab_bindings: "Bindings", tab_bridge: "Instellingen", sec_feedback: "Feedback en wensen", exp_hint: "Deze functie is nog niet bevestigd. Werkt ze bij jou? Geef dan feedback.",
     chip_devices: "Apparaten", chip_offline: "Offline", chip_low_battery: "Batterij bijna leeg", chip_updates: "Updates",
     search: "Zoek op naam, model of node-ID", sort: "Sorteren",
     sort_name_asc: "Naam A–Z", sort_name_desc: "Naam Z–A", sort_battery_asc: "Batterij (laagste eerst)",
@@ -649,7 +656,7 @@ const I18N = {
     connecting: "Connexion …",
     error_generic: "Échec de l'action.",
     tab_devices: "Appareils", tab_battery: "Batterie", tab_updates: "Mises à jour",
-    tab_fabrics: "Fabrics", tab_bindings: "Bindings", tab_bridge: "Serveur",
+    tab_fabrics: "Fabrics", tab_bindings: "Bindings", tab_bridge: "Paramètres", sec_feedback: "Retour et souhaits", exp_hint: "Cette fonction n’est pas encore confirmée. Elle marche chez toi ? Alors donne ton retour.",
     chip_devices: "Appareils", chip_offline: "Hors ligne", chip_low_battery: "Batterie faible", chip_updates: "Mises à jour",
     search: "Rechercher par nom, modèle ou Node-ID", sort: "Tri",
     sort_name_asc: "Nom A–Z", sort_name_desc: "Nom Z–A", sort_battery_asc: "Batterie (la plus faible d'abord)",
@@ -768,7 +775,7 @@ const I18N = {
     connecting: "Conectando …",
     error_generic: "La acción ha fallado.",
     tab_devices: "Dispositivos", tab_battery: "Batería", tab_updates: "Actualizaciones",
-    tab_fabrics: "Fabrics", tab_bindings: "Bindings", tab_bridge: "Servidor",
+    tab_fabrics: "Fabrics", tab_bindings: "Bindings", tab_bridge: "Ajustes", sec_feedback: "Opinión y deseos", exp_hint: "Esta función aún no está confirmada. ¿Te funciona? Entonces danos tu opinión.",
     chip_devices: "Dispositivos", chip_offline: "Sin conexión", chip_low_battery: "Batería baja", chip_updates: "Actualizaciones",
     search: "Buscar nombre, modelo o ID de nodo", sort: "Ordenar",
     sort_name_asc: "Nombre A–Z", sort_name_desc: "Nombre Z–A", sort_battery_asc: "Batería (la más baja primero)",
@@ -883,6 +890,256 @@ const I18N = {
     copied: "Copiado: {v}", copied_n: "{n} entidades copiadas",
     copy_failed: "No se pudo copiar. El navegador solo permite el acceso al portapapeles mediante HTTPS.", copy_manual: "Selecciona para copiar (Ctrl+C):",
   },
+  "sr-Latn": {
+    connecting: "Povezivanje …",
+    error_generic: "Akcija nije uspela.",
+    tab_devices: "Uređaji", tab_battery: "Baterija", tab_updates: "Ažuriranja",
+    tab_fabrics: "Mreže (Fabrics)", tab_bindings: "Povezivanja", tab_bridge: "Podešavanja", sec_feedback: "Mišljenje i želje", exp_hint: "Ova funkcija još nije potvrđena. Da li radi kod vas? Onda pošaljite mišljenje.",
+    chip_devices: "Uređaji", chip_offline: "Van mreže", chip_low_battery: "Slaba baterija", chip_updates: "Ažuriranja",
+    search: "Pretraži po nazivu, modelu ili Node-ID adresi", sort: "Sortiranje",
+    sort_name_asc: "Naziv A–Ž", sort_name_desc: "Naziv Ž–A", sort_battery_asc: "Baterija (prvo najniža)",
+    sort_signal_asc: "Signal (prvo najslabiji)", sort_last_seen_desc: "Poslednji put viđen (prvo najnovije)",
+    sort_last_seen_asc: "Poslednji put viđen (prvo najstarije)", sort_ota: "Status ažuriranja",
+    no_data: "Još uvek nema uređaja sa Matter servera. Da li je neki uređaj već podešen?", no_results: "Nema rezultata.",
+    show_more: "Prikaži još {n}",
+    status_online: "Na mreži (prema Matter serveru)", status_offline: "Van mreže (prema Matter serveru)", status_unknown: "Status nepoznat.",
+    offline: "van mreže", online: "na mreži", unknown: "nepoznato", inactive: "neaktivno", interviewing: "Intervju", disabled: "onemogućeno",
+    never: "nikada", yes: "da", no: "ne", close: "Zatvori", save: "Sačuvaj", add: "Dodaj", cancel: "Otkaži",
+    confirm: "Da li ste sigurni?", loading: "Učitavanje …", details: "Detalji", remove: "Ukloni uređaj", rename: "Preimenuj",
+    set: "postavljeno", not_set: "nije postavljeno", all: "sve",
+    // 
+    bridge_error: "Nema veze sa integracijom", server_offline: "Matter server nije povezan",
+    server_offline_hint: "Veza će se automatski ponovo uspostaviti. Prikazane vrednosti su iz poslednjeg poznatog stanja.",
+    server_incompatible: "Verzija Matter servera je prestara",
+    server_incompatible_hint: "Detektovana je API šema {v} – potrebna je najmanje {min}. Molimo ažurirajte Matter server.",
+    commission_running: "Dodavanje uređaja je u toku", commission_running_hint: "Ovo može potrajati do dva minuta. Držite uređaj u blizini.",
+    job_check: "Provera firmvera je u toku", job_update: "Instalacija ažuriranja firmvera je u toku",
+    // 
+    check_all: "Proveri ažuriranja za sve", checking: "Provera je pokrenuta …", update_all: "Instaliraj {n} ažuriranja uzastopno",
+    update_all_hint: "Ažuriranja se pokreću jedno za drugim, nikada paralelno. Uređaji na baterije često preuzimaju ažuriranja tek nakon nekoliko sati. Uređaji bi trebalo da ostanu u dometu.",
+    install: "Instaliraj", check: "Proveri ima li ažuriranja", update_now: "Instaliraj ažuriranje",
+    ota_available: "Ažuriranje je dostupno", ota_updating: "Ažuriranje je u toku", ota_scheduled: "Zakazano", ota_idle: "Ažurno",
+    ota_unknown: "Nije provereno", ota_unsupported: "Ovaj uređaj ne podržava OTA ažuriranja.",
+    update_confirm: "Uređaj preuzima ažuriranje sa Matter servera i nakon toga će se ponovo pokrenuti. Tokom procesa mora imati napajanje i ostati u dometu.",
+    update_found: "Ažuriranje je dostupno", no_update: "Nema dostupnih ažuriranja", done_update: "Ažuriranje je pokrenuto",
+    release_notes: "Beleške o verziji", f_checked_ota: "Poslednji put provereno",
+    // 
+    fabrics_hint: "Matter uređaji mogu biti istovremeno povezani sa više ekosistema (Multi-Admin). Ovde možete videti kojoj mreži svaki uređaj pripada i po potrebi raskinuti vezu.",
+    no_fabrics: "Nisu pronađene mreže (Fabrics).", fabric_own: "Home Assistant (ovaj sistem)", fabric_unknown: "Nepoznati ekosistem",
+    fabric_remove: "Raskini vezu", fabric_own_badge: "ovaj sistem", done_fabric: "Veza je raskinuta",
+    f_vendor_fabric: "Ekosistem", f_fabric_id: "ID mreže (Fabric-ID)", no_fabrics_device: "Nema dostupnih podataka o mreži (Fabric).",
+    sec_share: "Deli sa još jednim ekosistemom", share_hint: "Otvara prozor za uparivanje. Unesite generisani kod u Apple Home, Google Home, Alexa ili neku drugu Matter aplikaciju.",
+    share_open: "Otvori prozor za uparivanje", share_manual: "Kod za podešavanje", share_qr: "QR tekst", share_valid: "Važi još {n} minuta", done_window: "Prozor za uparivanje je otvoren",
+    // Bindings
+    no_bindings: "Nema aktivnih povezivanja.", no_bindings_device: "Nema podešenih povezivanja.",
+    bindings_hint: "Povezivanja direktno povezuju uređaje (npr. taster → lampa) i funkcionišu čak i bez „Home Assistant”-a.",
+    bind: "Poveži", unbind: "Raskini vezu", bind_target: "Ciljni uređaj", pick_target: "Izaberite cilj.",
+    bind_endpoint: "Krajnja tačka izvora (Endpoint)", bind_clusters: "Funkcije",
+    bind_hint: "Ako ništa nije izabrano, sve odgovarajuće funkcije će biti povezane. Ciljni uređaj automatski dobija potrebna prava pristupa. Prethodno probudite uređaje na baterije pritiskom na dugme.",
+    done_bound: "Povezano", done_unbound: "Veza je raskinuta", bindings_bridged_hint: "Povezivanja postoje samo za uređaje koji su direktno povezani na mrežu.",
+    // 
+    sec_app: "Verzija aplikacije", f_integration_version: "Integracija", f_card_version: "Kartica", f_latest_version: "Najnovija verzija",
+    app_up_to_date: "Ažurno", app_update_available: "Dostupno ažuriranje: {v}", app_check_failed: "Provera nije moguća („GitHub” je nedostupan)", app_not_checked: "još nije provereno",
+    f_checked: "Poslednji put provereno", app_check_now: "Proveri sada", app_checking: "Proveravam da li ima nove verzije …", app_release: "Pogledaj izdanje",
+    app_update_hint: "Ažurirajte preko HACS-a (integracija) i ponovo pokrenite „Home Assistant”. Nakon toga osvežite pregledač (Ctrl+F5).",
+    app_mismatch: "Kartica ({card}) i integracija ({integration}) imaju različite verzije. Ispraznite keš pregledača (Ctrl+F5) ili ponovo učitajte aplikaciju.",
+    sec_status: "Matter server", sec_commission: "Dodaj uređaj", sec_options: "Opcije servera", sec_maintenance: "Održavanje", sec_events: "Događaji",
+    sec_nc: "Centar za obaveštenja (Notification Center)", nc_found: "Centar za obaveštenja je detektovan", nc_missing: "Centar za obaveštenja nije instaliran",
+    nc_missing_hint: "Obaveštenja će se slati čim se Centar za obaveštenja instalira.", nc_master: "Šalji obaveštenja u Centar za obaveštenja",
+    nc_master_off_hint: "Glavni prekidač je isključen: ništa se neće slati.", nc_types: "Vrste obaveštenja", nc_saved: "Sačuvano", nc_active: "Aktivno", nc_inactive: "Isključeno",
+    sev_critical: "Kritično", sev_warning: "Upozorenje", sev_info: "Info", sev_ok: "U redu",
+    f_status: "Status", f_sdk: "Matter-SDK", f_schema: "API šema", f_server_fabric: "ID mreže (Fabric-ID)", f_compressed: "Kompaktni ID mreže", f_url: "Adresa",
+    f_nodes: "Uređaji (Nodes)", f_wifi_creds: "WLAN akreditivi", f_thread_creds: "Thread akreditivi", f_bluetooth: "Bluetooth",
+    commission_hint: "Unesite kod za podešavanje uređaja (QR tekst „MT:…” ili kod od 11/21 cifara). Za Thread uređaje, Thread akreditivi moraju biti postavljeni u Matter serveru.",
+    commission_code: "Kod za podešavanje", commission_network_only: "Pretražuj samo preko mreže (bez Bluetooth-a)", commission_start: "Dodaj uređaj",
+    pairing_start: "Dodaj uređaj", done_commission: "Uređaj je dodat",
+    fabric_label: "Naziv za nove veze", fabric_label_hint: "Tokom budućih pokretanja, ovo će se koristiti kao naziv Home Assistant mreže (Fabric) na uređajima (najviše 32 znaka).",
+    done_fabric_label: "Naziv je sačuvan",
+    reconnect: "Ponovo uspostavi vezu", reconnect_hint: "Prekida vezu sa Matter serverom i ponovo je uspostavlja. Sam Matter server se neće ponovo pokrenuti.", done_reconnect: "Veza se ponovo uspostavlja",
+    read_only_hint: "Kartica je zaštićena od upisa (samo za čitanje).", no_events: "Nema događaja od pokretanja.",
+    ev_device_joined: "Novi uređaj", ev_device_leave: "Uređaj je uklonjen",
+    ev_offline: "Van mreže", ev_online: "Ponovo na mreži", ev_battery_low: "Slaba baterija", ev_update_available: "Ažuriranje je dostupno",
+    ev_server_connected: "Matter server je povezan", ev_server_disconnected: "Veza sa Matter serverom je prekinuta",
+    //
+    sec_info: "Informacije", sec_fabrics: "Mreže (Fabrics - Multi-Admin)", sec_firmware: "Firmver", sec_diag: "Dijagnostika", sec_remove: "Ukloni uređaj",
+    new_name: "Novi naziv", rename_entities_hint: "Prilikom preimenovanja biće prilagođen naziv uređaja u „Home Assistant”-u. Ovih {n} entiteta zadržavaju svoje ID-ove:",
+    rename_hint: "Naziv se postavlja u „Home Assistant”-u i – koliko je to moguće – u samom uređaju.",
+    done_renamed: "Preimenovano",
+    sec_comment: "Komentar", comment_placeholder: "Vaša beleška o ovom uređaju …", comment_hint: "Čuva se u „Home Assistant”-u (najviše {n} znakova) i može se pronaći putem pretrage.",
+    comment_delete: "Obriši komentar", done_comment: "Komentar je sačuvan", done_comment_deleted: "Komentar je obrisan",
+    remove_hint: "Uklanja uređaj iz „Home Assistant”-a i sa Matter servera. Ako uređaj nije dostupan, ostaće registrovan na njemu i po potrebi se mora resetovati.",
+    done_removed: "Uređaj je uklonjen",
+    ping: "Proveri dostupnost", interview: "Ponovo učitaj uređaj", done_interview: "Uređaj je ponovo učitan",
+    ping_result: "Dostupan: {n} od {m} adresa", diag_hint: "Opcija „Ponovo učitaj uređaj” ponovo očitava sva svojstva uređaja (Intervju).",
+    bridged_hint: "Ovaj uređaj je povezan preko mosta (Bridge) i tamo se njime upravlja. Ovde možete promeniti samo njegov naziv u „Home Assistant”-u.",
+    f_vendor: "Proizvođač", f_model: "Model", f_description: "Opis", f_type: "Tip", f_network: "Mreža",
+    f_node_id: "Node-ID", f_endpoint: "Krajnja tačka (Endpoint)", f_bridge: "Most (Bridge)", f_sw: "Firmver", f_hw: "Hardver", f_part: "Broj dela",
+    f_serial: "Serijski broj", f_signal: "Jačina signala", f_battery: "Baterija", f_voltage: "Napon", f_available: "Dostupan",
+    f_last_seen: "Poslednji put viđen", f_commissioned: "Podešeno", f_thread_channel: "Thread kanal", f_thread_network: "Thread mreža",
+    f_wifi_channel: "WLAN kanal", f_ip: "IP adrese", f_fabrics: "Mreže (Fabrics)",
+    type_Router: "Thread ruter", type_Leader: "Thread lider", type_EndDevice: "Thread krajnji uređaj", type_SleepyEndDevice: "Thread krajnji uređaj (u stanju spavanja)",
+    type_Thread: "Thread", type_WiFi: "WLAN", type_Ethernet: "Ethernet", type_Bridge: "Most (Bridge)", type_Bridged: "Uređaj iza mosta",
+    net_thread: "Thread", net_wifi: "WLAN", net_ethernet: "Ethernet",
+    //
+    tab_network: "Mreža", chip_thread: "Thread", chip_wifi: "WLAN", nw_title_thread: "Thread mreža", nw_title_wifi: "WLAN", nw_title_ethernet: "Ethernet", nw_none: "Još uvek nema mrežnih podataka. Čim Matter server prijavi Thread, WLAN ili Ethernet uređaje, ovde će se pojaviti mapa.", nw_intro: "Prikaz strukture mreža na osnovu dijagnostičkih podataka koje Matter server ima o uređajima: za Thread iz tabela susedstva rutera, za WLAN prema pristupnoj tački (Access Point). Svaki ruter je povezan preko svoje najbolje veze sa liderom (jak signal, malo skokova) – što je aproksimacija stvarnih ruta, a ne tačan prikaz putanja.", nw_ext_hint: "Spoljni ruteri ne pripadaju vašim Matter uređajima (npr. Border ruter kompanija Apple ili Google). Oni se pojavljuju samo ako se nalaze u nekoj tabeli susedstva.", nw_summary_thread: "Ruteri: {routers} (spoljni: {external}) · Krajnji uređaji: {clients}", nw_summary_wifi: "Pristupne tačke: {routers} · Uređaji: {clients}", nw_summary_ethernet: "Žični uređaji: {clients}", nw_leader: "Lider", nw_router: "Ruter", nw_external: "Spoljni ruter {id}", nw_ap: "Pristupna tačka (Access Point)", nw_ap_named: "Pristupna tačka {id}", nw_ap_unknown: "Pristupna tačka (nepoznato)", nw_lan: "LAN", nw_channel: "Kanal {n}", nw_cloud_one: "1 uređaj", nw_cloud: "{n} uređaja", nw_open_tip: "Otvori {name}", nw_show_tip: "Prikaži uređaje za {name}", nw_links_routers: "Veze sa ruterima", nw_end_devices: "Uređaji", nw_rel_parent: "U smeru lidera", nw_rel_child: "ispod", nw_rel_neighbor: "Sused", nw_orphan: "Nema poznate veze sa ostatkom mreže.", nw_unassigned: "Nedodeljeno", nw_unassigned_hint: "Za ove uređaje Matter server ne prepoznaje nijednog Thread suseda (npr. uređaji u stanju spavanja bez tabele susedstva).", nw_no_links: "Nema poznatih veza", nw_signal: "Signal", nw_map_label: "Mrežna mapa", nw_zoom_label: "Zum mrežne mape", nw_zoom_out: "Umanji", nw_zoom_in: "Uvećaj", nw_zoom_fit: "Prilagodi veličini", nw_zoom_reset: "Vrati na 100 %", nw_zoom_hint: "Zum: koristite klizač ili dugmad; na pametnom telefonu raširite/spojite sa dva prsta, a na računaru Ctrl + točkić miša. Držite levi klik miša da biste pomerali mapu u svim pravcima.", nw_role_sleepy: "Krajnji uređaj u stanju spavanja", nw_role_end: "Krajnji uređaj", nw_role_reed: "Krajnji uređaj sa mogućnošću rutera", nw_role_wifi: "WLAN uređaj", nw_role_lan: "Ethernet uređaj",
+    battery_ok: "U redu", battery_warning: "Upozorenje", battery_critical: "Kritično", battery_replace: "Potrebna zamena",
+    // Gruppieren und Filtern (seit 1.0.2)
+    group_by: "Grupisanje", group_none: "Bez grupisanja", group_vendor: "Proizvođač", group_model: "Naziv uređaja", group_class: "Klasa uređaja", group_unknown: "Nepoznato",
+    expand_all: "Rasklopi sve", collapse_all: "Sklopi sve",
+    filters: "Filteri", filter_active: "{n} aktivan", filter_reset: "Resetuj sve filtere", filter_remove: "Ukloni filter",
+    flt_all: "Svi", flt_status: "Status", flt_online: "Na mreži", flt_offline: "Van mreže",
+    flt_power: "Napajanje", flt_battery_only: "Samo uređaji na baterije", flt_mains_only: "Samo uređaji na mrežnom napajanju", flt_battery_low: "Slaba baterija",
+    flt_signal: "Signal", flt_sig_good: "Dobar (od −70 dBm)", flt_sig_mid: "Srednji (−85 do −71 dBm)", flt_sig_weak: "Slab (ispod −85 dBm)",
+    flt_network: "Mreža", flt_firmware: "Firmver", flt_fw_available: "Ažuriranje je dostupno",
+    flt_seen: "Poslednji put viđen", flt_seen_24h: "Pre više od 24 sata", flt_seen_7d: "Pre više od 7 dana",
+    flt_fabrics: "Mreže", flt_fab_multi: "Više mreža (Multi-Admin)", flt_fab_single: "Samo jedna mreža",
+    flt_vendor: "Proizvođač", flt_model: "Naziv uređaja", flt_class: "Klasa uređaja",
+    flt_hint: "Više filtera se primenjuje istovremeno (I). Status „Na mreži/Van mreže” dolazi sa Matter servera. Filteri se primenjuju na uređaje, baterije i ažuriranja.",
+    cls_light: "Lampe", cls_switch: "Utičnice i prekidači", cls_climate: "Grejanje i klima", cls_cover: "Roletne i žaluzine", cls_lock: "Brave",
+    cls_fan: "Ventilatori", cls_remote: "Tasteri i daljinski upravljači", cls_sensor: "Senzori", cls_appliance: "Kućni aparati", cls_media: "Mediji", cls_bridge: "Mostovi (Bridges)", cls_other: "Ostalo",
+    // Funktionen (Expose), Entitäten kopieren, Gerätebilder (seit 1.0.3)
+    tab_functions: "Funkcije",
+    fn_chip_all: "Sa funkcijama", fn_chip_switch: "Sa prekidačem", fn_chip_on: "Uključeno",
+    fn_none: "Još uvek nema uređaja sa funkcijama.",
+    fn_hint: "Sve funkcije koje Matter prijavljuje za uređaje, sa trenutnom vrednošću. Prekidači za uključivanje/isključivanje mogu se direktno prebacivati i odmah deluju na uređaju. Sve ostalo je samo za prikaz – upravljanje se vrši kao i do sada, preko Home Assistant entiteta.",
+    fn_hint_ro: "Sve funkcije koje Matter prijavljuje za uređaje, sa trenutnom vrednošću (samo za prikaz).",
+    sec_functions: "Funkcije (Expose)", no_functions: "Ovaj uređaj ne prijavljuje nikakve funkcije.",
+    fn_on: "Uključeno", fn_off: "Isključeno", fn_present: "Prisutan", fn_absent: "Odsutan",
+    fn_onoff: "Uključi/Isključi", fn_level: "Nivo zatamnjenja", fn_color_temp: "Temperatura boje", fn_lock: "Brava", fn_cover_closed: "Zatvoreno (pozicija)",
+    fn_temperature: "Temperatura", fn_target_heat: "Zadata temperatura grejanja", fn_target_cool: "Zadata temperatura hlađenja", fn_fan_percent: "Brzina ventilatora",
+    fn_humidity: "Vlažnost vazduha", fn_pressure: "Atmosferski pritisak", fn_illuminance: "Nivo osvetljenosti", fn_occupancy: "Prisutnost",
+    fn_v_locked: "Verriegelt", fn_v_unlocked: "Entriegelt", fn_v_not_fully_locked: "Nicht ganz verriegelt", fn_v_unlatched: "Falle zurückgezogen",
+    sec_entities: "Entiteti (za automatizacije)", no_entities: "Nisu pronađeni entiteti iz „Home Assistant”-a.",
+    entities_hint: "Nazivi entiteta iz „Home Assistant”-a. Kliknite na simbol da biste kopirali naziv u privremenu memoriju, na primer za automatizacije ili skripte.",
+    copy: "Kopiraj u privremenu memoriju", copy_all: "Kopiraj sve", copy_entities: "Kopiraj nazive entiteta",
+    copied: "Kopirano: {v}", copied_n: "Kopirano entiteta: {n}",
+    copy_failed: "Kopiranje nije moguće. Pregledač dozvoljava pristup privremenoj memoriji samo preko HTTPS protokola.", copy_manual: "Označite za kopiranje (Ctrl+C):",
+  },
+  sr: {
+    connecting: "Повезивање …",
+    error_generic: "Акција није успела.",
+    tab_devices: "Уређаји", tab_battery: "Батерија", tab_updates: "Ажурирања",
+    tab_fabrics: "Мреже (Fabrics)", tab_bindings: "Повезивања", tab_bridge: "Подешавања", sec_feedback: "Мишљење и жеље", exp_hint: "Ова функција још није потврђена. Да ли ради код вас? Онда пошаљите мишљење.",
+    chip_devices: "Уређаји", chip_offline: "Ван мреже", chip_low_battery: "Слаба батерија", chip_updates: "Ажурирања",
+    search: "Претражи по називу, моделу или Node-ID адреси", sort: "Сортирање",
+    sort_name_asc: "Назив А–Ш", sort_name_desc: "Назив Ш–А", sort_battery_asc: "Батерија (прво најнижа)",
+    sort_signal_asc: "Сигнал (прво најслабији)", sort_last_seen_desc: "Последњи пут виђен (прво најновије)",
+    sort_last_seen_asc: "Последњи пут виђен (прво најстарије)", sort_ota: "Статус ажурирања",
+    no_data: "Још увек нема уређаја са Matter сервера. Да ли је неки уређај већ подешен?", no_results: "Нема резултата.",
+    show_more: "Прикажи још {n}",
+    status_online: "На мрежи (према Matter серверу)", status_offline: "Ван мреже (према Matter серверу)", status_unknown: "Статус непознат.",
+    offline: "ван мреже", online: "на мрежи", unknown: "непознато", inactive: "неактивно", interviewing: "Интервју", disabled: "онемогућено",
+    never: "никада", yes: "да", no: "не", close: "Затвори", save: "Сачувај", add: "Додај", cancel: "Откажи",
+    confirm: "Да ли сте сигурни?", loading: "Учитавање …", details: "Детаљи", remove: "Уклони уређај", rename: "Преименуј",
+    set: "постављено", not_set: "није постављено", all: "све",
+    //
+    bridge_error: "Нема везе са интеграцијом", server_offline: "Matter сервер није повезан",
+    server_offline_hint: "Веза ће се аутоматски поново успоставити. Приказане вредности су из последњег познатог стања.",
+    server_incompatible: "Верзија Matter сервера је престара",
+    server_incompatible_hint: "Детектована је API шема {v} – потребна је најмање {min}. Молимо ажурирајте Matter сервер.",
+    commission_running: "Додавање уређаја је у току", commission_running_hint: "Ово може потрајати до два минута. Држите уређај у близини.",
+    job_check: "Провера фирмвера је у току", job_update: "Инсталација ажурирања фирмвера је у току",
+    //
+    check_all: "Провери ажурирања за све", checking: "Провера је покренута …", update_all: "Инсталирај {n} ажурирања узастопно",
+    update_all_hint: "Ажурирања се покрећу једно за другим, никада паралелно. Уређаји на батерије често преузимају ажурирања тек након неколико сати. Уређаји би требало да остану у домету.",
+    install: "Инсталирај", check: "Провери има ли ажурирања", update_now: "Инсталирај ажурирање",
+    ota_available: "Ажурирање је доступно", ota_updating: "Ажурирање је у току", ota_scheduled: "Заказано", ota_idle: "Ажурно",
+    ota_unknown: "Није проверено", ota_unsupported: "Овај уређај не подржава OTA ажурирања.",
+    update_confirm: "Уређај преузима ажурирање са Matter сервера и након тога ће се поново покренути. Током процеса мора имати напајање и остати у домету.",
+    update_found: "Ажурирање је доступно", no_update: "Нема доступних ажурирања", done_update: "Ажурирање је покренуто",
+    release_notes: "Белешке о верзији", f_checked_ota: "Последњи пут проверено",
+    //
+    fabrics_hint: "Matter уређаји могу бити истовремено повезани са више екосистема (Multi-Admin). Овде можете видети којој мрежи сваки уређај припада и по потреби раскинути везу.",
+    no_fabrics: "Нису пронађене мреже (Fabrics).", fabric_own: "Home Assistant (овај систем)", fabric_unknown: "Непознати екосистем",
+    fabric_remove: "Раскини везу", fabric_own_badge: "овај систем", done_fabric: "Веза је раскинута",
+    f_vendor_fabric: "Екосистем", f_fabric_id: "ID мреже (Fabric-ID)", no_fabrics_device: "Нема доступних података о мрежи (Fabric).",
+    sec_share: "Дели са још једним екосистемом", share_hint: "Отвара прозор за упаривање. Унесите генерисани код у Apple Home, Google Home, Alexa или неку другу Matter апликацију.",
+    share_open: "Отвори прозор за упаривање", share_manual: "Код за подешавање", share_qr: "QR текст", share_valid: "Важи још {n} минута", done_window: "Прозор за упаривање је отворен",
+    // Bindings
+    no_bindings: "Нема активних повезивања.", no_bindings_device: "Нема подешених повезивања.",
+    bindings_hint: "Повезивања директно повезују уређаје (нпр. тастер → лампа) и функционишу чак и без „Home Assistant”-а.",
+    bind: "Повежи", unbind: "Раскини везу", bind_target: "Циљни уређај", pick_target: "Изаберите циљ.",
+    bind_endpoint: "Крајња тачка извора (Endpoint)", bind_clusters: "Функције",
+    bind_hint: "Ако ништа није изабрано, све одговарајуће функције ће бити повезане. Циљни уређај аутоматски добија потребна права приступа. Претходно пробудите уређаје на батерије притиском на дугме.",
+    done_bound: "Повезано", done_unbound: "Веза је раскинута", bindings_bridged_hint: "Повезивања постоје само за уређаје који су директно повезани на мрежу.",
+    //
+    sec_app: "Верзија апликације", f_integration_version: "Интеграција", f_card_version: "Картица", f_latest_version: "Најновија верзија",
+    app_up_to_date: "Ажурно", app_update_available: "Доступно ажурирање: {v}", app_check_failed: "Провера није могућа („GitHub” је недоступан)", app_not_checked: "још није проверено",
+    f_checked: "Последњи пут проверено", app_check_now: "Провери сада", app_checking: "Проверавам да ли има нове верзије …", app_release: "Погледај издање",
+    app_update_hint: "Ажурирајте преко HACS-а (интеграција) и поново покрените „Home Assistant”. Након тога освежите прегледач (Ctrl+F5).",
+    app_mismatch: "Картица ({card}) и интеграција ({integration}) имају различите верзије. Испразните кеш прегледача (Ctrl+F5) или поново учитајте апликацију.",
+    sec_status: "Matter сервер", sec_commission: "Додај уређај", sec_options: "Опције сервера", sec_maintenance: "Одржавање", sec_events: "Догађаји",
+    sec_nc: "Центар за обавештења (Notification Center)", nc_found: "Центар за обавештења је детектован", nc_missing: "Центар за обавештења није инсталиран",
+    nc_missing_hint: "Обавештења ће се слати чим се Центар за обавештења инсталира.", nc_master: "Шаљи обавештења у Центар за обавештења",
+    nc_master_off_hint: "Главни прекидач је искључен: ништа се неће слати.", nc_types: "Врсте обавештења", nc_saved: "Сачувано", nc_active: "Активно", nc_inactive: "Иискључено",
+    sev_critical: "Критично", sev_warning: "Упозорење", sev_info: "Инфо", sev_ok: "У реду",
+    f_status: "Статус", f_sdk: "Matter-SDK", f_schema: "API шема", f_server_fabric: "ID мреже (Fabric-ID)", f_compressed: "Компактни ID мреже", f_url: "Адреса",
+    f_nodes: "Уређаји (Nodes)", f_wifi_creds: "WLAN акредитиви", f_thread_creds: "Thread акредитиви", f_bluetooth: "Bluetooth",
+    commission_hint: "Унесите код за подешавање уређаја (QR текст „MT:…” или код од 11/21 цифара). За Thread уређаје, Thread акредитиви морају бити постављени у Matter серверу.",
+    commission_code: "Код за подешавање", commission_network_only: "Претражуј само преко мреже (без Bluetooth-а)", commission_start: "Додај уређај",
+    pairing_start: "Додај уређај", done_commission: "Уређај је додат",
+    fabric_label: "Назив за нове везе", fabric_label_hint: "Током будућих покретања, ово ће се користити као назив Home Assistant мреже (Fabric) на уређајима (највише 32 знака).",
+    done_fabric_label: "Назив је сачуван",
+    reconnect: "Поново успостави везу", reconnect_hint: "Прекида везу са Matter сервером и поново је успоставља. Сам Matter сервер се неће поново покренути.", done_reconnect: "Веза се поново успоставља",
+    read_only_hint: "Картица је заштићена од уписа (само за читање).", no_events: "Нема догађаја од покретања.",
+    ev_device_joined: "Нови уређај", ev_device_leave: "Уређај је уклоњен",
+    ev_offline: "Ван мреже", ev_online: "Поново на мрежи", ev_battery_low: "Слаба батерија", ev_update_available: "Ажурирање је доступно",
+    ev_server_connected: "Matter сервер је повезан", ev_server_disconnected: "Веза са Matter сервером је прекинута",
+    //
+    sec_info: "Информације", sec_fabrics: "Мреже (Fabrics - Multi-Admin)", sec_firmware: "Фирмвер", sec_diag: "Дијагностика", sec_remove: "Уклони уређај",
+    new_name: "Нови назив", rename_entities_hint: "Приликом преименовања биће прилагођен назив уређаја у „Home Assistant”-у. Ових {n} ентитета задржавају своје ID-ове:",
+    rename_hint: "Назив се поставља у „Home Assistant”-у и – колико је то могуће – у самом уређају.",
+    done_renamed: "Преименовано",
+    sec_comment: "Коментар", comment_placeholder: "Ваша белешка о овом уређају …", comment_hint: "Чува се у „Home Assistant”-у (највише {n} знакова) и може се пронаћи путем претраге.",
+    comment_delete: "Обриши коментар", done_comment: "Коментар је сачуван", done_comment_deleted: "Коментар је обрисан",
+    remove_hint: "Уклања уређај из „Home Assistant”-а и са Matter сервера. Ако уређај није доступан, остаће регистрован на њему и по треба се мора ресетовати.",
+    done_removed: "Уређај је уклоњен",
+    ping: "Провери доступност", interview: "Поново учитај уређај", done_interview: "Уређај је поново учитан",
+    ping_result: "Доступан: {n} од {m} адреса", diag_hint: "Опција „Поново учитај уређај” поново очитава сва својства уређаја (Интервју).",
+    bridged_hint: "Овај уређај је повезан преко моста (Bridge) и тамо се њиме управља. Овде можете променити само његов назив у „Home Assistant”-у.",
+    f_vendor: "Произвођач", f_model: "Модел", f_description: "Опис", f_type: "Тип", f_network: "Мрежа",
+    f_node_id: "Node-ID", f_endpoint: "Крајња тачка (Endpoint)", f_bridge: "Мост (Bridge)", f_sw: "Фирмвер", f_hw: "Хардвер", f_part: "Број дела",
+    f_serial: "Серијски број", f_signal: "Јачина сигнала", f_battery: "Батерија", f_voltage: "Напон", f_available: "Доступан",
+    f_last_seen: "Последњи пут виђен", f_commissioned: "Подешено", f_thread_channel: "Thread канал", f_thread_network: "Thread мрежа",
+    f_wifi_channel: "WLAN канал", f_ip: "IP адресе", f_fabrics: "Мреже (Fabrics)",
+    type_Router: "Thread рутер", type_Leader: "Thread лидер", type_EndDevice: "Thread крајњи уређај", type_SleepyEndDevice: "Thread крајњи уређај (у стању спавања)",
+    type_Thread: "Thread", type_WiFi: "WLAN", type_Ethernet: "Ethernet", type_Bridge: "Мост (Bridge)", type_Bridged: "Уређај иза моста",
+    net_thread: "Thread", net_wifi: "WLAN", net_ethernet: "Ethernet",
+    //
+    tab_network: "Мрежа", chip_thread: "Thread", chip_wifi: "WLAN", nw_title_thread: "Thread мрежа", nw_title_wifi: "WLAN", nw_title_ethernet: "Ethernet", nw_none: "Још увек нема мрежних података. Чим Matter сервер пријави Thread, WLAN или Ethernet уређаје, овде ће се појавити мапа.", nw_intro: "Приказ структуре мрежа на основу дијагностичких података које Matter сервер има о уређајима: за Thread из табела суседства рутера, за WLAN према приступној тачки (Access Point). Сваки рутер је повезан преко своје најбоље везе са лидером (јак сигнал, мало скокова) – што је апроксимација стварних рута, а не тачан приказ путања.", nw_ext_hint: "Спољни рутери не припадају вашим Matter уређајима (нпр. Border рутер компанија Apple или Google). Они се појављују само ако се налазе у некој табели суседства.", nw_summary_thread: "Рутери: {routers} (спољни: {external}) · Крајњи уређаји: {clients}", nw_summary_wifi: "Приступне тачке: {routers} · Уређаји: {clients}", nw_summary_ethernet: "Жични уређаји: {clients}", nw_leader: "Лидер", nw_router: "Рутер", nw_external: "Спољни рутер {id}", nw_ap: "Приступна тачка (Access Point)", nw_ap_named: "Приступна тачка {id}", nw_ap_unknown: "Приступна тачка (непознато)", nw_lan: "LAN", nw_channel: "Канал {n}", nw_cloud_one: "1 уређај", nw_cloud: "{n} уређаја", nw_open_tip: "Отвори {name}", nw_show_tip: "Прикажи уређаје за {name}", nw_links_routers: "Везе са рутерима", nw_end_devices: "Уређаји", nw_rel_parent: "У смеру лидера", nw_rel_child: "испод", nw_rel_neighbor: "Сусед", nw_orphan: "Нема познате везе са остатком мреже.", nw_unassigned: "Недодељено", nw_unassigned_hint: "За ове уређаје Matter сервер не препознаје ниједног Thread суседа (нпр. уређаји у стању спавања без табеле суседства).", nw_no_links: "Нема познатих веза", nw_signal: "Сигнал", nw_map_label: "Мрежна мапа", nw_zoom_label: "Зум мрежне мапе", nw_zoom_out: "Умањи", nw_zoom_in: "Увећај", nw_zoom_fit: "Прилагоди величини", nw_zoom_reset: "Врати на 100 %", nw_zoom_hint: "Зум: користите клизач или дугмад; на паметном телефону раширите/спојите са два прста, а на рачунару Ctrl + точкић миша. Држите леви клик миша да бисте померали мапу у свим правцима.", nw_role_sleepy: "Крајњи уређај у стању спавања", nw_role_end: "Крајњи уређај", nw_role_reed: "Крајњи уређај са могућношћу рутера", nw_role_wifi: "WLAN уређај", nw_role_lan: "Ethernet уређај",
+    battery_ok: "У реду", battery_warning: "Упозорење", battery_critical: "Критично", battery_replace: "Потребна замена",
+    // Gruppieren und Filtern (seit 1.0.2)
+    group_by: "Груписање", group_none: "Без груписања", group_vendor: "Произвођач", group_model: "Назив уређаја", group_class: "Класа уређаја", group_unknown: "Непознато",
+    expand_all: "Расклопи све", collapse_all: "Склопи све",
+    filters: "Филтери", filter_active: "{n} активан", filter_reset: "Ресетуј све филтере", filter_remove: "Уклони филтер",
+    flt_all: "Сви", flt_status: "Статус", flt_online: "На мрежи", flt_offline: "Ван мреже",
+    flt_power: "Напајање", flt_battery_only: "Само уређаји на батерије", flt_mains_only: "Само уређаји на мрежном напајању", flt_battery_low: "Слаба батерија",
+    flt_signal: "Сигнал", flt_sig_good: "Добар (од −70 dBm)", flt_sig_mid: "Средњи (−85 до −71 dBm)", flt_sig_weak: "Слаб (испод −85 dBm)",
+    flt_network: "Мрежа", flt_firmware: "Фирмвер", flt_fw_available: "Ажурирање је доступно",
+    flt_seen: "Последњи пут виђен", flt_seen_24h: "Пре више од 24 сата", flt_seen_7d: "Пре више од 7 дана",
+    flt_fabrics: "Мреже", flt_fab_multi: "Више мрежа (Multi-Admin)", flt_fab_single: "Само једна мрежа",
+    flt_vendor: "Произвођач", flt_model: "Назив уређаја", flt_class: "Класа уређаја",
+    flt_hint: "Више филтера се примењује истовремено (И). Статус „На мрежи/Ван мреже” долази са Matter сервера. Филтери се примењују на уређаје, батерије и ажурирања.",
+    cls_light: "Светиљке", cls_switch: "Утичнице и прекидачи", cls_climate: "Грејање и клима", cls_cover: "Ролетне и жалузине", cls_lock: "Браве",
+    cls_fan: "Вентилатори", cls_remote: "Тастери и даљински управљачи", cls_sensor: "Сензори", cls_appliance: "Кућни апарати", cls_media: "Медији", cls_bridge: "Мостови (Bridges)", cls_other: "Остало",
+    // Funktionen (Expose), Entitäten kopieren, Gerätebilder (seit 1.0.3)
+    tab_functions: "Функције",
+    fn_chip_all: "Са функцијама", fn_chip_switch: "Са прекидачем", fn_chip_on: "Укључено",
+    fn_none: "Још увек нема уређаја са функцијама.",
+    fn_hint: "Све функције које Matter пријављује за уређаје, са тренутном вредношћу. Прекидачи за укључивање/искључивање могу се директно пребацивати и одмах делују на уређају. Све остало је само за приказ – управљање се врши као и до сада, преко Home Assistant ентитета.",
+    fn_hint_ro: "Све функције које Matter пријављује за уређаје, са тренутном вредношћу (само за приказ).",
+    sec_functions: "Функције (Expose)", no_functions: "Овај уређај не пријављује никакве функције.",
+    fn_on: "Укључено", fn_off: "Искључено", fn_present: "Присутан", fn_absent: "Одсутан",
+    fn_onoff: "Укључи/Искључи", fn_level: "Ниво затамњења", fn_color_temp: "Температура боје", fn_lock: "Брава", fn_cover_closed: "Затворено (позиција)",
+    fn_temperature: "Температура", fn_target_heat: "Задата температура грејања", fn_target_cool: "Задата температура хлађења", fn_fan_percent: "Брзина вентилатора",
+    fn_humidity: "Влажност ваздуха", fn_pressure: "Атмосферски притисак", fn_illuminance: "Ниво осветљености", fn_occupancy: "Присутност",
+    fn_v_locked: "Закључано", fn_v_unlocked: "Откључано", fn_v_not_fully_locked: "Није потпуно закључано", fn_v_unlatched: "Језичак је повучен",
+    sec_entities: "Ентитети (за аутоматизације)", no_entities: "Нису пронађени ентитети из „Home Assistant”-а.",
+    entities_hint: "Називи ентитета из „Home Assistant”-а. Кликните на симбол да бисте копирали назив у привремену меморију, на пример за аутоматизације или скрипте.",
+    copy: "Копирај у привремену меморију", copy_all: "Копирај све", copy_entities: "Копирај називе ентитета",
+    copied: "Копирано: {v}", copied_n: "Копирано ентитета: {n}",
+    copy_failed: "Копирање није могуће. Прегледач дозвољава приступ привременој меморији само преко HTTPS протокола.", copy_manual: "Означите за копирање (Ctrl+C):",
+  },
 };
 
 // --- Styles -----------------------------------------------------------------
@@ -894,6 +1151,9 @@ const BASE_CARD_STYLES = `
   .card-content { padding: 8px 16px 16px; container-type: inline-size; container-name: mmm; }
   .empty { padding: 24px 0; text-align: center; color: var(--secondary-text-color, #727272); }
   .hint { font-size: 0.82em; color: var(--secondary-text-color, #727272); margin: 4px 0; }
+  .exp-line { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 10px; margin: 4px 0 10px; }
+  .exp-hint { font-size: 0.78em; color: var(--secondary-text-color, #727272); flex: 1 1 180px; min-width: 0; }
+  .msw-slot { display: contents; }
   .hint.warn { color: var(--mmm-color-warning); }
   .hint.err { color: var(--mmm-color-error); }
   .muted { color: var(--secondary-text-color, #727272); }
@@ -1246,6 +1506,8 @@ function morphNode(oldN, newN, active) {
     return;
   }
   morphAttrs(oldN, newN);
+  // Platz für ein Rückmeldezeichen: Inhalt gehört der Karte (_hydrateMsw), ein offenes Fenster bleibt erhalten.
+  if (newN.classList && newN.classList.contains("msw-slot")) return;
   const tag = oldN.tagName;
   if (tag === "TEXTAREA") {
     if (oldN !== active && oldN.value !== newN.value) oldN.value = newN.value;
@@ -1315,6 +1577,318 @@ const NET_KINDS = ["thread", "wifi", "ethernet"];
 const NET_KIND_ICON = { thread: "mdi:hexagon-multiple-outline", wifi: "mdi:wifi", ethernet: "mdi:ethernet" };
 const NET_ZOOM_MIN = 0.15, NET_ZOOM_MAX = 3, NET_ZOOM_KEY = "matter_manager_net_zoom";
 
+// Sprach-Tag für I18N: Schriftvarianten (sr-Latn) bleiben erhalten, sonst nur der Sprachteil (seit 1.3.0;
+// vorher kürzte die Karte den Tag auf zwei Zeichen und machte aus sr-Latn ein sr und zeigte Kyrillisch statt Latein).
+function cardLang(tag) {
+  const raw = String(tag || "en");
+  if (I18N[raw]) return raw;
+  const m = raw.match(/^([a-z]{2,3})(?:-([A-Z][a-z]{3}))?/i);
+  if (!m) return "en";
+  const lang = m[1].toLowerCase();
+  if (m[2]) {
+    const withScript = `${lang}-${m[2][0].toUpperCase()}${m[2].slice(1).toLowerCase()}`;
+    if (I18N[withScript]) return withScript;
+  }
+  return lang;
+}
+
+// --- Rückmeldung, experimentelle Funktionen und „Meine smarte Welt“ (seit 1.3.0) ------
+/* Rückmeldeknöpfe für die Karten von „Meine smarte Welt“ – übernommen aus der Vorlage
+   14_Vorlage-Rueckmeldung-Karte.md (Content System 4.6.0), in die Karte eingefügt (ohne export).
+   Ergänzt nach Regelwerk 12, Teil 0.11 und 0.13:
+   - Texte für alle Projektsprachen (nl, fr, es, sr, sr-Latn), Sprach-Tag wird nicht blind gekürzt,
+   - YouTube-Link mit ?sub_confirmation=1 und „Unterstützen“ (Linktree),
+   - Haken: onSent nach erfolgreichem Senden; Kreuz: onSent, wenn die Feedback-Seite nach dem
+     Absenden ein zweites Mal lädt (die Seite läuft ohne Skripte, so wie in FRITZ!Box Netzwerk),
+   - onClosed beim Schließen des Fensters, Liste mit Vermerk „Rückmeldung gegeben“.
+   Gesendet wird nur nach einem Klick auf „Senden“ bzw. „Absenden“; keine Namen, IDs, Adressen. */
+const MSW_ZIEL = 'https://feedback.meinesmartewelt.de/';
+const MSW_TICKETS = 'https://meinesmartewelt.de/meine-tickets';
+const MSW_UNTERSTUETZEN = 'https://meinesmartewelt.de/linktree';
+// Symbole aus Home Assistant (Material Design Icons). Für TikTok gibt es dort keines, deshalb die Note.
+const MSW_KANAELE = [
+  ['YouTube', 'mdi:youtube', 'https://www.youtube.com/@meinesmartewelt?sub_confirmation=1'],
+  ['Facebook', 'mdi:facebook', 'https://www.facebook.com/meinesmartewelt'],
+  ['Instagram', 'mdi:instagram', 'https://www.instagram.com/meinesmartewelt'],
+  ['TikTok', 'mdi:music-note', 'https://www.tiktok.com/@meinesmartewelt'],
+  ['GitHub', 'mdi:github', 'https://github.com/meine-smarte-welt'],
+  ['Blog', 'mdi:web', 'https://meinesmartewelt.de']];
+const MSW_TEXTE = {
+  de: {neu: 'Neu', experimentell: 'Experimentell', ok: 'Funktioniert bei mir', fehler: 'Fehler melden',
+    okTitel: 'Funktion als getestet melden?', fehlerTitel: 'Fehler melden', wunschTitel: 'Dein Wunsch', meldungTitel: 'Deine Rückmeldung',
+    gesendet: 'Das wird an meinesmartewelt.de gesendet:',
+    senden: 'Senden', abbrechen: 'Abbrechen', schliessen: 'Schließen', danke: 'Danke, angekommen.',
+    weg: 'Senden nicht möglich.', formular: 'Im Browser öffnen', rueck: 'Rückmeldung geben', wunsch: 'Wunsch vorschlagen',
+    hilfe: 'Individuelle Hilfe: meine Tickets', folgen: 'Folgen unterstützt meine Arbeit.', unterstuetzen: 'Unterstützen',
+    liste: 'Experimentelle Funktionen', bitte: 'Mit der Maus über „Experimentell“ fahren (am Handy antippen): ✓ funktioniert, ✕ Fehler.',
+    keine: 'Aktuell gibt es keine experimentellen Funktionen.', gegeben: 'Rückmeldung gegeben'},
+  en: {neu: 'New', experimentell: 'Experimental', ok: 'Works for me', fehler: 'Report a problem',
+    okTitel: 'Report this feature as tested?', fehlerTitel: 'What happened?', wunschTitel: 'Your wish', meldungTitel: 'Your feedback',
+    gesendet: 'This will be sent to meinesmartewelt.de:',
+    senden: 'Send', abbrechen: 'Cancel', schliessen: 'Close', danke: 'Thank you, received.',
+    weg: 'Could not send.', formular: 'Open in browser', rueck: 'Give feedback', wunsch: 'Request a feature',
+    hilfe: 'Individual help: my tickets', folgen: 'Following supports my work.', unterstuetzen: 'Support',
+    liste: 'Experimental features', bitte: 'Hover over “Experimental” (tap on a phone): ✓ works, ✕ problem.',
+    keine: 'There are no experimental features at the moment.', gegeben: 'Feedback given'},
+  nl: {neu: 'Nieuw', experimentell: 'Experimenteel', ok: 'Werkt bij mij', fehler: 'Probleem melden',
+    okTitel: 'Functie als getest melden?', fehlerTitel: 'Probleem melden', wunschTitel: 'Jouw wens', meldungTitel: 'Jouw feedback',
+    gesendet: 'Dit wordt naar meinesmartewelt.de gestuurd:',
+    senden: 'Versturen', abbrechen: 'Annuleren', schliessen: 'Sluiten', danke: 'Bedankt, ontvangen.',
+    weg: 'Versturen niet mogelijk.', formular: 'In browser openen', rueck: 'Feedback geven', wunsch: 'Wens voorstellen',
+    hilfe: 'Persoonlijke hulp: mijn tickets', folgen: 'Volgen steunt mijn werk.', unterstuetzen: 'Steunen',
+    liste: 'Experimentele functies', bitte: 'Beweeg de muis over „Experimenteel” (op de telefoon tikken): ✓ werkt, ✕ probleem.',
+    keine: 'Er zijn momenteel geen experimentele functies.', gegeben: 'Feedback gegeven'},
+  fr: {neu: 'Nouveau', experimentell: 'Expérimental', ok: 'Ça marche chez moi', fehler: 'Signaler un problème',
+    okTitel: 'Signaler cette fonction comme testée ?', fehlerTitel: 'Signaler un problème', wunschTitel: 'Ton souhait', meldungTitel: 'Ton retour',
+    gesendet: 'Ceci sera envoyé à meinesmartewelt.de :',
+    senden: 'Envoyer', abbrechen: 'Annuler', schliessen: 'Fermer', danke: 'Merci, bien reçu.',
+    weg: 'Envoi impossible.', formular: 'Ouvrir dans le navigateur', rueck: 'Donner un retour', wunsch: 'Proposer une idée',
+    hilfe: 'Aide individuelle : mes tickets', folgen: 'Me suivre soutient mon travail.', unterstuetzen: 'Soutenir',
+    liste: 'Fonctions expérimentales', bitte: 'Survole « Expérimental » avec la souris (touche sur mobile) : ✓ fonctionne, ✕ problème.',
+    keine: 'Il n’y a actuellement aucune fonction expérimentale.', gegeben: 'Retour envoyé'},
+  es: {neu: 'Nuevo', experimentell: 'Experimental', ok: 'Me funciona', fehler: 'Informar de un problema',
+    okTitel: '¿Marcar esta función como probada?', fehlerTitel: 'Informar de un problema', wunschTitel: 'Tu deseo', meldungTitel: 'Tu opinión',
+    gesendet: 'Esto se enviará a meinesmartewelt.de:',
+    senden: 'Enviar', abbrechen: 'Cancelar', schliessen: 'Cerrar', danke: 'Gracias, recibido.',
+    weg: 'No se pudo enviar.', formular: 'Abrir en el navegador', rueck: 'Dar tu opinión', wunsch: 'Proponer una idea',
+    hilfe: 'Ayuda individual: mis tickets', folgen: 'Seguirme apoya mi trabajo.', unterstuetzen: 'Apoyar',
+    liste: 'Funciones experimentales', bitte: 'Pasa el ratón sobre «Experimental» (en el móvil, tócalo): ✓ funciona, ✕ problema.',
+    keine: 'Actualmente no hay funciones experimentales.', gegeben: 'Opinión enviada'},
+  sr: {neu: 'Ново', experimentell: 'Експериментално', ok: 'Ради код мене', fehler: 'Пријави грешку',
+    okTitel: 'Пријавити функцију као тестирану?', fehlerTitel: 'Пријави грешку', wunschTitel: 'Ваша жеља', meldungTitel: 'Ваше мишљење',
+    gesendet: 'Ово ће бити послато на meinesmartewelt.de:',
+    senden: 'Пошаљи', abbrechen: 'Откажи', schliessen: 'Затвори', danke: 'Хвала, примљено.',
+    weg: 'Слање није могуће.', formular: 'Отвори у прегледачу', rueck: 'Пошаљи мишљење', wunsch: 'Предложи жељу',
+    hilfe: 'Индивидуална помоћ: моји тикети', folgen: 'Праћење подржава мој рад.', unterstuetzen: 'Подржи',
+    liste: 'Експерименталне функције', bitte: 'Пређите мишем преко „Експериментално” (на телефону додирните): ✓ ради, ✕ грешка.',
+    keine: 'Тренутно нема експерименталних функција.', gegeben: 'Мишљење послато'},
+  'sr-Latn': {neu: 'Novo', experimentell: 'Eksperimentalno', ok: 'Radi kod mene', fehler: 'Prijavi grešku',
+    okTitel: 'Prijaviti funkciju kao testiranu?', fehlerTitel: 'Prijavi grešku', wunschTitel: 'Vaša želja', meldungTitel: 'Vaše mišljenje',
+    gesendet: 'Ovo će biti poslato na meinesmartewelt.de:',
+    senden: 'Pošalji', abbrechen: 'Otkaži', schliessen: 'Zatvori', danke: 'Hvala, primljeno.',
+    weg: 'Slanje nije moguće.', formular: 'Otvori u pregledaču', rueck: 'Pošalji mišljenje', wunsch: 'Predloži želju',
+    hilfe: 'Individualna pomoć: moji tiketi', folgen: 'Praćenje podržava moj rad.', unterstuetzen: 'Podrži',
+    liste: 'Eksperimentalne funkcije', bitte: 'Pređite mišem preko „Eksperimentalno” (na telefonu dodirnite): ✓ radi, ✕ greška.',
+    keine: 'Trenutno nema eksperimentalnih funkcija.', gegeben: 'Mišljenje poslato'}};
+// Sprache wie in der Karte: sr-Latn bleibt sr-Latn (nicht blind kürzen), sonst Sprachteil, Rückfall Englisch.
+const mswSprache = hass => {
+  const l = String(hass?.language || '');
+  if (/^sr\b/i.test(l)) return /latn/i.test(l) ? 'sr-Latn' : 'sr';
+  return ['de', 'nl', 'fr', 'es'].find(x => l.startsWith(x)) || 'en';
+};
+const mswText = hass => MSW_TEXTE[mswSprache(hass)];
+
+const MSW_STIL = `
+.msw-marke{display:inline-flex;position:relative;align-items:center;justify-content:center;min-width:96px;min-height:24px;white-space:nowrap}
+.msw-badge{font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;background:#ed8c2a;color:#1a231c}
+.msw-badge.neu{background:#3b6642;color:#fff}
+.msw-knopf{width:24px;height:24px;border-radius:50%;border:1px solid currentColor;background:transparent;cursor:pointer;font-weight:700;line-height:1;padding:0}
+.msw-knopf.ja{color:var(--success-color,#2e7d32);left:calc(50% - 28px)}.msw-knopf.nein{color:var(--error-color,#c62828);left:calc(50% + 4px)}
+.msw-marke>.msw-badge{cursor:pointer}
+.msw-marke>.msw-knopf{position:absolute;top:0;visibility:hidden}
+.msw-marke.offen>.msw-knopf,.msw-marke:has(>:focus-visible)>.msw-knopf{visibility:visible}
+.msw-marke.offen>.msw-badge,.msw-marke:has(>.msw-knopf:focus-visible)>.msw-badge{opacity:0}
+@media (hover:hover) and (pointer:fine){.msw-marke:hover>.msw-knopf{visibility:visible}.msw-marke:hover>.msw-badge{opacity:0;pointer-events:none}}
+.msw-liste{margin-top:12px;border:1px solid var(--divider-color,#ccc);border-radius:8px;padding:8px 12px;flex-basis:100%}
+.msw-liste summary{cursor:pointer;font-weight:700}
+.msw-liste h4{margin:12px 0 2px}
+.msw-zeile{display:flex;align-items:center;gap:8px;padding:4px 0}
+.msw-zeile>span:first-child{flex:1 1 0;min-width:0;overflow-wrap:anywhere}
+.msw-zeile small{opacity:.6}
+.msw-dialog{border:0;border-radius:12px;padding:20px;width:min(420px,92vw);background:var(--card-background-color,#fff);color:var(--primary-text-color,#212121);white-space:normal;font-weight:400}
+.msw-dialog::backdrop{background:rgba(0,0,0,.5)}
+.msw-fenster{box-sizing:border-box;width:min(660px,96vw);max-width:96vw;padding:12px}
+.msw-fenster iframe{display:block;width:100%;height:min(72vh,820px);border:1px solid var(--divider-color,#ccc);border-radius:8px;background:#fff}
+.msw-kopf{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;font-weight:700}
+.msw-welt{margin-top:12px;border:1px solid var(--divider-color,#ccc);border-radius:8px;padding:8px 12px;flex-basis:100%}
+.msw-welt summary{cursor:pointer;font-weight:700}
+.msw-welt p{margin:8px 0 0}
+.msw-welt a{display:inline-flex;align-items:center;gap:6px}
+.msw-welt ha-icon{--mdc-icon-size:20px}
+.msw-dialog pre{white-space:pre-wrap;font-size:12px;opacity:.8}
+.msw-reihe{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.msw-reihe>button,.msw-reihe>a{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--divider-color,#ccc);background:transparent;color:inherit;cursor:pointer;text-decoration:none}
+.msw-reihe>button.haupt{background:#3b6642;border-color:#3b6642;color:#fff}`;
+
+function mswEl(tag, attrs, ...kinder) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) k.startsWith('on') ? el.addEventListener(k.slice(2), v) : el.setAttribute(k, v);
+  el.append(...kinder.filter(x => x !== null && x !== undefined && x !== false));
+  return el;
+}
+
+const mswUmgebung = hass => hass?.config?.version ? 'Home Assistant ' + hass.config.version : '';
+const mswLink = (ziel, ...inhalt) => mswEl('a', {href: ziel, target: '_blank', rel: 'noopener noreferrer'}, ...inhalt);
+const mswSymbol = name => mswEl('ha-icon', {icon: name, 'aria-hidden': 'true'});
+
+function mswZeigen(huelle, dialog, info) {
+  dialog.addEventListener('cancel', () => setTimeout(() => dialog.remove()));
+  dialog.addEventListener('close', () => info?.onClosed?.());
+  // Klicks und Tasten bleiben im Fenster, damit Akkordeons darunter nicht umschalten.
+  for (const name of ['click', 'keydown']) dialog.addEventListener(name, e => e.stopPropagation());
+  huelle.append(dialog);
+  dialog.showModal();
+}
+
+/* Adresse der Feedback-Seite mit vorausgefüllten Feldern. */
+function mswAdresse(info, art) {
+  const de = String(info.hass?.language || '').startsWith('de');
+  return MSW_ZIEL + '?' + new URLSearchParams({popup: '1', lang: de ? 'de' : 'en', art, projekt: info.projekt,
+    version: info.version || '', funktion: info.funktion || '', umgebung: mswUmgebung(info.hass), quelle: 'karte'});
+}
+
+/* Rotes Kreuz, Rückmeldung und Wunsch: die Seite selbst in einem Fenster. */
+function mswFenster(huelle, info, art) {
+  const t = mswText(info.hass), adresse = mswAdresse(info, art);
+  const dialog = mswEl('dialog', {class: 'msw-dialog msw-fenster', 'aria-label': t[art + 'Titel']});
+  const zu = () => { dialog.close(); dialog.remove(); };
+  dialog.append(
+    mswEl('div', {class: 'msw-kopf'}, mswEl('span', {}, t[art + 'Titel']),
+      mswEl('div', {class: 'msw-reihe', style: 'margin:0'}, mswEl('button', {type: 'button', onclick: zu}, t.schliessen))),
+    mswEl('iframe', {src: adresse, title: t[art + 'Titel'], referrerpolicy: 'no-referrer',
+      sandbox: 'allow-forms allow-same-origin allow-popups allow-popups-to-escape-sandbox'}),
+    mswEl('div', {class: 'msw-reihe'}, mswLink(adresse, t.formular), mswLink(MSW_TICKETS, t.hilfe)));
+  // 0.11: Erst das Absenden lädt die Seite ein zweites Mal. Abbrechen blendet nichts aus.
+  let ladungen = 0;
+  dialog.querySelector('iframe').addEventListener('load', () => {
+    if (art === 'fehler' && ++ladungen === 2) info.onSent?.(info.funktion);
+  });
+  mswZeigen(huelle, dialog, info);
+}
+
+/* Grüner Haken: kurze Rückfrage, was gesendet wird. */
+function mswBestaetigen(huelle, info) {
+  const t = mswText(info.hass);
+  const daten = {art: 'ok', projekt: info.projekt, version: info.version || '', funktion: info.funktion || '',
+    umgebung: mswUmgebung(info.hass), quelle: 'karte'};
+  const meldung = mswEl('p', {role: 'status'});
+  const dialog = mswEl('dialog', {class: 'msw-dialog'});
+  const zu = () => { dialog.close(); dialog.remove(); };
+  const senden = mswEl('button', {type: 'button', class: 'haupt', onclick: async () => {
+    senden.disabled = true;
+    try {
+      const r = await fetch(MSW_ZIEL, {method: 'POST', headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({...daten, text: ''}), credentials: 'omit', referrerPolicy: 'no-referrer'});
+      if (!r.ok) throw new Error(String(r.status));
+      info.onSent?.(info.funktion);
+      meldung.textContent = t.danke; senden.remove(); setTimeout(zu, 1500);
+    } catch (e) {
+      senden.disabled = false;
+      meldung.replaceChildren(t.weg + ' ', mswLink(mswAdresse(info, 'ok'), t.formular));
+    }
+  }}, t.senden);
+  const angaben = [daten.projekt, daten.version, daten.funktion, daten.umgebung].filter(Boolean).join('\n');
+  dialog.append(mswEl('h3', {}, t.okTitel), mswEl('p', {}, t.gesendet), mswEl('pre', {}, angaben), meldung,
+    mswEl('div', {class: 'msw-reihe'}, senden, mswEl('button', {type: 'button', onclick: zu}, t.abbrechen)));
+  mswZeigen(huelle, dialog, info);
+}
+
+function mswKnopf(huelle, info, art, klasse, zeichen, titel) {
+  return mswEl('button', {type: 'button', class: klasse, title: titel, 'aria-label': titel,
+    onclick: e => { e.stopPropagation(); e.preventDefault(); (art === 'ok' ? mswBestaetigen : mswFenster)(huelle, info, art); }}, zeichen);
+}
+
+function mswMarke(info) {
+  const t = mswText(info.hass), art = info.art === 'neu' ? 'neu' : 'experimentell';
+  const huelle = mswEl('span', {class: 'msw-marke'}, mswEl('style', {}, MSW_STIL), mswEl('span', {class: 'msw-badge ' + art}, t[art]));
+  huelle.append(mswKnopf(huelle, info, 'ok', 'msw-knopf ja', '✓', t.ok), mswKnopf(huelle, info, 'fehler', 'msw-knopf nein', '✕', t.fehler));
+  mswAufklappen(huelle);
+  return huelle;
+}
+
+/* Antippen und Tastatur: Aus dem Badge werden Haken und Kreuz. Gelauscht wird am ganzen Zeichen, weil manche
+   Handys „hover“ melden und der Klick dann neben dem Badge landet. */
+function mswAufklappen(huelle) {
+  const badge = huelle.querySelector('.msw-badge');
+  badge.setAttribute('role', 'button');
+  badge.setAttribute('tabindex', '0');
+  const auf = e => {
+    if (e.target.closest('.msw-knopf, dialog')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    huelle.getRootNode().querySelectorAll('.msw-marke.offen').forEach(x => x.classList.remove('offen'));
+    huelle.classList.add('offen');
+  };
+  huelle.addEventListener('click', auf);
+  huelle.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') auf(e); });
+  // Nur die Maus schließt beim Verlassen; nach dem Antippen bleiben Haken und Kreuz stehen.
+  huelle.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') huelle.classList.remove('offen'); });
+}
+
+/* Alle experimentellen Funktionen, nach Gruppen, für den Einstellungsbereich. Aufgeklappt.
+   info.gegeben (Set): Funktionen mit Rückmeldung in dieser Version bekommen den Vermerk (0.11). */
+function mswExperimentell(info) {
+  const t = mswText(info.hass), sprache = mswSprache(info.hass);
+  const wort = x => typeof x === 'string' ? x : x ? (x[sprache] || x.en || x.de) : '';
+  const alle = info.funktionen || [];
+  const bereich = mswEl('details', {class: 'msw-liste', open: ''},
+    mswEl('summary', {}, t.liste + ' (' + alle.length + ')'), mswEl('p', {}, alle.length ? t.bitte : t.keine));
+  const gruppen = new Map();
+  for (const f of alle) gruppen.set(wort(f.gruppe), [...(gruppen.get(wort(f.gruppe)) || []), f]);
+  for (const [name, liste] of gruppen) {
+    if (name) bereich.append(mswEl('h4', {}, name));
+    for (const f of liste) bereich.append(mswEl('div', {class: 'msw-zeile', 'data-key': f.key},
+      mswEl('span', {}, wort(f.label) || f.key, f.since ? mswEl('small', {}, ' ' + f.since) : null,
+        info.gegeben?.has(f.key) ? mswEl('small', {class: 'msw-gegeben'}, ' · ' + t.gegeben) : null),
+      mswMarke({...info, art: 'experimentell', funktion: f.key})));
+  }
+  bereich.addEventListener('click', e => e.stopPropagation());
+  return bereich;
+}
+
+/* Bereich „Meine smarte Welt“ für den Einstellungsbereich. */
+function mswKanal(info) {
+  const t = mswText(info.hass);
+  const bereich = mswEl('details', {class: 'msw-welt', open: ''}, mswEl('summary', {}, 'Meine smarte Welt'),
+    mswEl('p', {}, t.folgen),
+    mswEl('div', {class: 'msw-reihe'}, ...MSW_KANAELE.map(([name, symbol, ziel]) => mswLink(ziel, mswSymbol(symbol), name))),
+    mswEl('div', {class: 'msw-reihe'}, mswLink(MSW_TICKETS, mswSymbol('mdi:lifebuoy'), t.hilfe),
+      mswLink(MSW_UNTERSTUETZEN, mswSymbol('mdi:heart-outline'), t.unterstuetzen)));
+  bereich.addEventListener('click', e => e.stopPropagation());
+  return bereich;
+}
+
+function mswEinstellungen(info) {
+  const t = mswText(info.hass);
+  const huelle = mswEl('div', {class: 'msw-reihe'}, mswEl('style', {}, MSW_STIL));
+  huelle.append(mswKnopf(huelle, info, 'meldung', '', t.rueck, t.rueck), mswKnopf(huelle, info, 'wunsch', '', t.wunsch, t.wunsch));
+  if (info.funktionen) huelle.append(mswExperimentell(info));
+  huelle.append(mswKanal(info));
+  return huelle;
+}
+
+/* Registry der experimentellen Funktionen – schlüsselgleich mit EXPERIMENTAL_FEATURES in const.py
+   und EXPERIMENTELL.md. `ort`: wo die Funktion in der Karte ein Badge trägt (leer = nur in der Liste). */
+const MSW_PROJEKT = "matter_manager";
+const MSW_GEGEBEN_KEY = "matter_manager_feedback";
+const EXP_GRUPPEN = {
+  views: { de: "Ansichten", en: "Views", nl: "Weergaven", fr: "Vues", es: "Vistas", sr: "Прикази", "sr-Latn": "Prikazi" },
+  commands: { de: "Matter-Befehle (schreibend)", en: "Matter commands (writing)", nl: "Matter-opdrachten (schrijvend)", fr: "Commandes Matter (écriture)", es: "Comandos Matter (escritura)", sr: "Matter команде (уписивање)", "sr-Latn": "Matter komande (upisivanje)" },
+  integration: { de: "Integration", en: "Integration", nl: "Integratie", fr: "Intégration", es: "Integración", sr: "Интеграција", "sr-Latn": "Integracija" },
+};
+const EXPERIMENTAL = [
+  { key: "network_map", since: "1.2.0", gruppe: EXP_GRUPPEN.views, ort: "Netzwerk",
+    label: { de: "Netzwerkkarte (Thread, WLAN, Ethernet)", en: "Network map (Thread, Wi-Fi, Ethernet)", nl: "Netwerkkaart (Thread, wifi, ethernet)", fr: "Carte réseau (Thread, Wi-Fi, Ethernet)", es: "Mapa de red (Thread, Wi-Fi, Ethernet)", sr: "Мапа мреже (Thread, Wi-Fi, Ethernet)", "sr-Latn": "Mapa mreže (Thread, Wi-Fi, Ethernet)" } },
+  { key: "functions", since: "1.0.3", gruppe: EXP_GRUPPEN.views, ort: "Funktionen, Geräte-Popup",
+    label: { de: "Funktionen anzeigen und Ein/Aus schalten", en: "Show functions and switch on/off", nl: "Functies tonen en aan/uit schakelen", fr: "Afficher les fonctions et allumer/éteindre", es: "Mostrar funciones y encender/apagar", sr: "Приказ функција и укључивање/искључивање", "sr-Latn": "Prikaz funkcija i uključivanje/isključivanje" } },
+  { key: "device_images", since: "1.0.3", gruppe: EXP_GRUPPEN.views, ort: "",
+    label: { de: "Gerätebilder (Bildbibliothek)", en: "Device images (image library)", nl: "Apparaatafbeeldingen (beeldbibliotheek)", fr: "Images des appareils (bibliothèque)", es: "Imágenes de dispositivos (biblioteca)", sr: "Слике уређаја (библиотека)", "sr-Latn": "Slike uređaja (biblioteka)" } },
+  { key: "bindings", since: "1.0.1", gruppe: EXP_GRUPPEN.commands, ort: "Bindings, Geräte-Popup",
+    label: { de: "Bindings anlegen und lösen", en: "Create and remove bindings", nl: "Bindings maken en verwijderen", fr: "Créer et supprimer des liaisons", es: "Crear y eliminar vinculaciones", sr: "Прављење и уклањање повезивања", "sr-Latn": "Pravljenje i uklanjanje povezivanja" } },
+  { key: "commission", since: "1.0.1", gruppe: EXP_GRUPPEN.commands, ort: "Einstellungen → Gerät hinzufügen",
+    label: { de: "Gerät hinzufügen (Setup-Code)", en: "Add device (setup code)", nl: "Apparaat toevoegen (setupcode)", fr: "Ajouter un appareil (code de configuration)", es: "Añadir dispositivo (código de configuración)", sr: "Додавање уређаја (код за подешавање)", "sr-Latn": "Dodavanje uređaja (kod za podešavanje)" } },
+  { key: "share_fabric", since: "1.0.1", gruppe: EXP_GRUPPEN.commands, ort: "Geräte-Popup → Fabrics",
+    label: { de: "Für weiteres Ökosystem freigeben (Pairing-Fenster)", en: "Share with another ecosystem (pairing window)", nl: "Delen met een ander ecosysteem (koppelvenster)", fr: "Partager avec un autre écosystème (fenêtre d’appairage)", es: "Compartir con otro ecosistema (ventana de emparejamiento)", sr: "Дељење са другим екосистемом (прозор за упаривање)", "sr-Latn": "Deljenje sa drugim ekosistemom (prozor za uparivanje)" } },
+  { key: "remove_fabric", since: "1.0.1", gruppe: EXP_GRUPPEN.commands, ort: "Fabrics",
+    label: { de: "Fabric-Verbindung entfernen", en: "Remove fabric connection", nl: "Fabric-verbinding verwijderen", fr: "Supprimer une connexion fabric", es: "Eliminar conexión fabric", sr: "Уклањање fabric везе", "sr-Latn": "Uklanjanje fabric veze" } },
+  { key: "notification_center", since: "1.1.0", gruppe: EXP_GRUPPEN.integration, ort: "Einstellungen → Notification Center",
+    label: { de: "Meldungen an das Notification Center", en: "Messages to the Notification Center", nl: "Meldingen naar het Notification Center", fr: "Messages vers le Notification Center", es: "Mensajes al Notification Center", sr: "Поруке у Notification Center", "sr-Latn": "Poruke u Notification Center" } },
+  { key: "sidebar_panel", since: "1.1.1", gruppe: EXP_GRUPPEN.integration, ort: "",
+    label: { de: "Eintrag in der Seitenleiste", en: "Sidebar entry", nl: "Item in de zijbalk", fr: "Entrée dans la barre latérale", es: "Entrada en la barra lateral", sr: "Ставка у бочној траци", "sr-Latn": "Stavka u bočnoj traci" } },
+  { key: "serbian", since: "1.3.0", gruppe: EXP_GRUPPEN.integration, ort: "",
+    label: { de: "Serbisch (Latein und Kyrillisch, aus PR #9)", en: "Serbian (Latin and Cyrillic, from PR #9)", nl: "Servisch (Latijns en Cyrillisch, uit PR #9)", fr: "Serbe (latin et cyrillique, PR #9)", es: "Serbio (latino y cirílico, PR #9)", sr: "Српски (латиница и ћирилица, PR #9)", "sr-Latn": "Srpski (latinica i ćirilica, PR #9)" } },
+];
+
 // --- Karte ------------------------------------------------------------------
 
 class MatterManagerCard extends HTMLElement {
@@ -1358,6 +1932,12 @@ class MatterManagerCard extends HTMLElement {
     this._imgFailed = new Set();
     // Text, den der Browser nicht in die Zwischenablage lassen wollte (zum Markieren)
     this._manualCopy = null;
+    // Rückmeldungen (Regelwerk 0.11): Funktionen mit Rückmeldung in dieser Version, je HA-Benutzer
+    this._fbShown = new Set();
+    this._fbPending = new Set();
+    this._fbLoaded = false;
+    this._mswEls = new Map();
+    this._mswSig = null;
   }
 
   // ----------------------------------------------------------------- Lebenszyklus
@@ -1380,6 +1960,7 @@ class MatterManagerCard extends HTMLElement {
   set hass(hass) {
     const first = !this._hass;
     this._hass = hass;
+    this._fbLoad();
     if (first) {
       this._subscribe();
       this._lastSig = null;
@@ -1422,7 +2003,7 @@ class MatterManagerCard extends HTMLElement {
 
   // ----------------------------------------------------------------- Texte
   get _lang() {
-    return (this._hass?.language || "en").slice(0, 2);
+    return cardLang(this._hass?.language);
   }
 
   _t(key, vars) {
@@ -1778,9 +2359,100 @@ class MatterManagerCard extends HTMLElement {
       morphInto(this._contentEl, html, this.shadowRoot.activeElement);
     }
     this._bindDetails();
+    this._hydrateMsw(this._contentEl);
     this._restoreFocus(focus);
     this._restoreScroll(scrollSnap);
     this._renderPopup();
+  }
+
+  // ----------------------------------------------------------------- Rückmeldung (seit 1.3.0)
+  // Zeile mit Badge „Experimentell“ und Hinweis. Nach einer Rückmeldung in dieser Version entfällt sie (0.11).
+  _expLine(key, ort) {
+    if (this._fbShown.has(key)) return "";
+    return `<div class="exp-line"><span class="msw-slot" data-msw="${esc(key)}" data-msw-ort="${esc(ort)}"></span><span class="exp-hint">${esc(this._t("exp_hint"))}</span></div>`;
+  }
+
+  _mswInfo(extra) {
+    return {
+      projekt: MSW_PROJEKT,
+      version: CARD_VERSION,
+      hass: this._hass,
+      onSent: (key) => this._fbSent(key),
+      onClosed: () => this._fbClosed(),
+      ...extra,
+    };
+  }
+
+  // Füllt die Plätze (.msw-slot) mit den Zeichen. Jedes Zeichen wird einmal erzeugt und wiederverwendet,
+  // damit ein offenes Fenster beim Neuzeichnen nicht verschwindet.
+  _hydrateMsw(root) {
+    if (!root || !this._hass) return;
+    const sig = `${mswSprache(this._hass)}|${[...this._fbShown].sort().join(",")}`;
+    if (sig !== this._mswSig) {
+      for (const [id, el] of this._mswEls) if (!el.querySelector("dialog[open]")) this._mswEls.delete(id);
+      this._mswSig = sig;
+    }
+    root.querySelectorAll(".msw-slot").forEach((slot) => {
+      const key = slot.dataset.msw || "";
+      const id = `${slot.dataset.mswOrt || ""}|${key}`;
+      let el = this._mswEls.get(id);
+      if (!el) {
+        el = key
+          ? mswMarke(this._mswInfo({ art: "experimentell", funktion: key }))
+          : mswEinstellungen(this._mswInfo({ funktionen: EXPERIMENTAL, gegeben: new Set(this._fbShown) }));
+        this._mswEls.set(id, el);
+      }
+      if (slot.firstChild !== el || slot.childNodes.length !== 1) slot.replaceChildren(el);
+    });
+  }
+
+  // Gegebene Rückmeldungen liegen in den Benutzerdaten von Home Assistant (je Benutzer, auf allen Geräten).
+  _fbRead() {
+    if (!this._hass?.callWS) return Promise.resolve([]);
+    return this._hass.callWS({ type: "frontend/get_user_data", key: MSW_GEGEBEN_KEY }).then((r) => {
+      const v = r && r.value;
+      return v && v.version === CARD_VERSION && Array.isArray(v.keys) ? v.keys.filter((k) => typeof k === "string") : [];
+    });
+  }
+
+  _fbLoad() {
+    if (this._fbLoaded || !this._hass?.callWS) return;
+    this._fbLoaded = true;
+    this._fbRead()
+      .then((keys) => {
+        if (!keys.length) return;
+        keys.forEach((k) => this._fbShown.add(k));
+        this._fbAfter();
+      })
+      .catch(() => {});
+  }
+
+  _fbSent(key) {
+    if (!key) return;
+    this._fbPending.add(key);
+    this._fbRead()
+      .catch(() => [])
+      .then((keys) => {
+        const all = new Set([...keys, ...this._fbShown, ...this._fbPending]);
+        return this._hass.callWS({ type: "frontend/set_user_data", key: MSW_GEGEBEN_KEY, value: { version: CARD_VERSION, keys: [...all] } });
+      })
+      .catch(() => {});
+  }
+
+  // Erst nach dem Schließen des Fensters ausblenden (sonst verschwände das offene Fenster mit).
+  _fbClosed() {
+    if (!this._fbPending.size) {
+      if (this._selected) setTimeout(() => this._renderPopup(true));
+      return;
+    }
+    this._fbPending.forEach((k) => this._fbShown.add(k));
+    this._fbPending.clear();
+    setTimeout(() => this._fbAfter());
+  }
+
+  _fbAfter() {
+    this._refresh();
+    if (this._selected) this._renderPopup(true);
   }
 
   _isOpen(key, dflt = false) {
@@ -1858,13 +2530,13 @@ class MatterManagerCard extends HTMLElement {
     if (!this._data) return "";
     switch (this._tab) {
       case "functions":
-        return this._renderFunctions();
+        return this._expLine("functions", "tab:functions") + this._renderFunctions();
       case "fabrics":
-        return this._renderFabrics();
+        return this._expLine("remove_fabric", "tab:fabrics") + this._renderFabrics();
       case "bindings":
-        return this._renderBindings();
+        return this._expLine("bindings", "tab:bindings") + this._renderBindings();
       case "network":
-        return this._renderNetworkTab();
+        return this._expLine("network_map", "tab:network") + this._renderNetworkTab();
       case "bridge":
         return this._renderBridge();
       default:
@@ -3006,11 +3678,12 @@ class MatterManagerCard extends HTMLElement {
     return `<div class="settings-view">
       ${this._appSection()}
       ${this._accordion("bridge:status", "mdi:information-outline", this._t("sec_status"), info, { open: true })}
-      ${this._accordion("bridge:commission", "mdi:plus-circle-outline", this._t("sec_commission"), commission)}
+      ${this._accordion("bridge:commission", "mdi:plus-circle-outline", this._t("sec_commission"), this._expLine("commission", "bridge:commission") + commission)}
       ${this._accordion("bridge:options", "mdi:tune", this._t("sec_options"), options)}
       ${this._renderNc()}
       ${this._accordion("bridge:maintenance", "mdi:wrench-outline", this._t("sec_maintenance"), maintenance)}
       ${this._accordion("bridge:events", "mdi:history", this._t("sec_events"), events, { meta: String(this._data.events.length) })}
+      ${this._accordion("bridge:feedback", "mdi:message-draw", this._t("sec_feedback"), `<div class="msw-slot" data-msw-ort="einstellungen"></div>`, { open: true })}
     </div>`;
   }
 
@@ -3060,7 +3733,7 @@ class MatterManagerCard extends HTMLElement {
       rows,
     ].join("");
     const active = types.filter((x) => x.enabled).length;
-    return this._accordion("bridge:nc", "mdi:bell-outline", t("sec_nc"), body, {
+    return this._accordion("bridge:nc", "mdi:bell-outline", t("sec_nc"), this._expLine("notification_center", "bridge:nc") + body, {
       meta: nc.enabled ? `${active}/${types.length}` : t("nc_inactive"),
     });
   }
@@ -3483,6 +4156,11 @@ class MatterManagerCard extends HTMLElement {
     const det = this._details[d.id];
     const sig = JSON.stringify([d, det, this._confirming, this._readOnly, this._share[d.id], this._ping[d.id], this._data.fabrics, this._data.devices.length, [...this._fnPending.keys()], this._manualCopy]);
     if (!force && sig === this._popupSig && !backdrop.hidden) return;
+    // Ist ein Rückmeldefenster offen, nicht neu zeichnen (es hängt im Popup); danach holt _fbClosed das nach.
+    if (popup.querySelector("dialog[open]")) {
+      this._popupSig = null;
+      return;
+    }
     this._popupSig = sig;
 
     const focus = this._captureFocus();
@@ -3514,7 +4192,7 @@ class MatterManagerCard extends HTMLElement {
     }
 
     if (d.functions?.length) {
-      sections.push(this._accordion("p:functions", "mdi:format-list-bulleted", t("sec_functions"), this._functionsBody(d), { meta: String(d.functions.length) }));
+      sections.push(this._accordion("p:functions", "mdi:format-list-bulleted", t("sec_functions"), this._expLine("functions", "p:functions") + this._functionsBody(d), { meta: String(d.functions.length) }));
     }
 
     if (!ro) {
@@ -3608,7 +4286,7 @@ class MatterManagerCard extends HTMLElement {
           <div class="toolbar"><button class="btn" data-act="bind"><ha-icon icon="mdi:link-variant-plus"></ha-icon>${esc(t("bind"))}</button></div>
           <div class="hint">${esc(t("bind_hint"))}</div>`;
       }
-      sections.push(this._accordion("p:bindings", "mdi:link-variant", t("tab_bindings"), bindLines + bindForm, { meta: String(d.bindings.length) }));
+      sections.push(this._accordion("p:bindings", "mdi:link-variant", t("tab_bindings"), this._expLine("bindings", "p:bindings") + bindLines + bindForm, { meta: String(d.bindings.length) }));
 
       // Fabrics (Multi-Admin) + Freigabe
       const mineFabrics = (this._data.fabrics || [])
@@ -3638,7 +4316,7 @@ class MatterManagerCard extends HTMLElement {
       const shareForm = ro
         ? ""
         : `<div class="hint">${esc(t("share_hint"))}</div>${shareBox}<div class="toolbar"><button class="btn" data-act="open_window"><ha-icon icon="mdi:share-variant"></ha-icon>${esc(t("share_open"))}</button></div>`;
-      sections.push(this._accordion("p:fabrics", "mdi:home-group", t("sec_fabrics"), fabLines + shareForm, { meta: String(mineFabrics.length) }));
+      sections.push(this._accordion("p:fabrics", "mdi:home-group", t("sec_fabrics"), fabLines + (ro ? "" : this._expLine("share_fabric", "p:fabrics")) + shareForm, { meta: String(mineFabrics.length) }));
 
       // Diagnose
       if (!ro) {
@@ -3682,6 +4360,7 @@ class MatterManagerCard extends HTMLElement {
         this._open[el.dataset.k] = el.open;
       });
     });
+    this._hydrateMsw(popup);
     popup.scrollTop = scroll;
     this._restoreFocus(focus);
   }

@@ -1,4 +1,12 @@
-<h2 align="center"><a href="README.md">🇩🇪 Deutsch</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="README.en.md">🇬🇧 English</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="README.nl.md">🇳🇱 Nederlands</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="README.fr.md">🇫🇷 Français</a>&nbsp;&nbsp;·&nbsp;&nbsp;🇪🇸 <b>[ Español ]</b></h2>
+| [🇩🇪<br>**Deutsch**](README.md) | [🇬🇧<br>**English**](README.en.md) | [🇳🇱<br>**Nederlands**](README.nl.md) | [🇫🇷<br>**Français**](README.fr.md) | 🇪🇸<br>**Español** | [🇷🇸<br>**Српски**](README.sr.md) |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+
+[![Suscribirse en YouTube](https://img.shields.io/badge/YouTube-Suscribirse-FF0000?logo=youtube&logoColor=white)](https://www.youtube.com/@meinesmartewelt?sub_confirmation=1)
+[![Facebook](https://img.shields.io/badge/Facebook-Seguir-1877F2?logo=facebook&logoColor=white)](https://www.facebook.com/meinesmartewelt)
+[![Instagram](https://img.shields.io/badge/Instagram-Seguir-E4405F?logo=instagram&logoColor=white)](https://www.instagram.com/meinesmartewelt)
+[![TikTok](https://img.shields.io/badge/TikTok-Seguir-000000?logo=tiktok&logoColor=white)](https://www.tiktok.com/@meinesmartewelt)
+[![Blog](https://img.shields.io/badge/Blog-Leer-3b6642)](https://meinesmartewelt.de)
+[![Apoyar](https://img.shields.io/badge/Apoyar-Linktree-ed8c2a)](https://meinesmartewelt.de/linktree)
 
 <p align="center"><img src="https://raw.githubusercontent.com/Meine-smarte-Welt/matter_manager/main/docs/images/matter-manager-banner.webp" alt="Matter Manager" width="420"></p>
 
@@ -21,6 +29,7 @@ Gestiona dispositivos Matter sin salir de Home Assistant: dispositivos, batería
 
 ## Contenido
 
+- [Novedades en 1.3.0](#novedades-en-130)
 - [Funciones](#funciones)
 - [Requisitos](#requisitos)
 - [Instalación](#instalación)
@@ -33,10 +42,22 @@ Gestiona dispositivos Matter sin salir de Home Assistant: dispositivos, batería
 - [Indicador de versión y aviso de actualización](#indicador-de-versión-y-aviso-de-actualización)
 - [Ajustes de la integración](#ajustes-de-la-integración)
 - [Seguridad](#seguridad)
+- [Funciones experimentales y opiniones](#funciones-experimentales-y-opiniones)
+- [Privacidad](#privacidad)
 - [Limitaciones conocidas](#limitaciones-conocidas)
 - [Solución de problemas](#solución-de-problemas)
 - [Historial de versiones](#historial-de-versiones)
 - [Integridad de los archivos](#integridad-de-los-archivos-comentarios-hash)
+
+## Novedades en 1.3.0
+
+- **Opinión directamente desde la tarjeta:** cada función que aún no está confirmada lleva la insignia naranja **«Experimental»**. Pasa el ratón por encima (tócala en el móvil): **✓** = funciona, **✕** = informar de un problema. Tras tu opinión, la insignia desaparece en ese lugar – hasta la próxima versión.
+- **Categoría «Ajustes»** (antes «Servidor», sigue siendo el engranaje): nueva sección **Opinión y deseos** con «Dar tu opinión», «Proponer una idea», la lista de todas las funciones experimentales y la sección **«Meine smarte Welt»**. Las claves `show_bridge`, `color_icon_bridge` y `default_tab: bridge` no cambian.
+- **Serbio** (latino y cirílico) en la integración, la tarjeta y los textos del Notification Center – aportación de la pull request #9, ¡gracias! Además, una versión corta en serbio de este README.
+- **Notification Center desactivado por defecto:** no se envía nada hasta que lo actives en **Ajustes → Notification Center** o en el diálogo **Configurar**. Si nunca tocaste el interruptor, actívalo una vez.
+- **Corregido:** con serbio (latino) la tarjeta mostraba cirílico porque la etiqueta de idioma `sr-Latn` se acortaba a `sr`.
+- La configuración y **Configurar** muestran una breve nota sobre la suscripción a YouTube y «Apoyar».
+- Solo probado con datos simulados y en un navegador headless, no con hardware real.
 
 ## Funciones
 
@@ -51,7 +72,7 @@ La tarjeta tiene ocho categorías en una barra de iconos (solo iconos por debajo
 | **Fabrics** | Ecosistemas (Apple Home, Google Home, Alexa, …) a los que están conectados los dispositivos; eliminar la conexión con un ecosistema ajeno |
 | **Bindings** | Resumen de todas las vinculaciones entre dispositivos; desvincular; volver a vincular en la ventana del dispositivo |
 | **Red** | Mapa de red (nuevo en 1.2.0): **Thread** (leader, routers, routers externos como los border routers, dispositivos finales con señal en dBm), **Wi-Fi** (por punto de acceso) y **Ethernet**, con zoom, arrastre y listas de conexiones; al tocar un nodo se abre la ventana del dispositivo. Se construye con los datos de diagnóstico que el Matter Server ya conoce – no se envían solicitudes adicionales a los dispositivos |
-| **Servidor** (engranaje) | **Versión de la app** (integración y tarjeta, con aviso en color si hay una versión nueva), estado del Matter Server, añadir dispositivo (código de configuración), etiqueta del fabric, reconectar, registro de eventos, Notification Center (opcional) |
+| **Ajustes** (engranaje, «Servidor» hasta 1.2.0) | **Versión de la app** (integración y tarjeta, con aviso en color si hay una versión nueva), estado del Matter Server, añadir dispositivo (código de configuración), etiqueta del fabric, reconectar, registro de eventos, Notification Center (opcional), **Opinión y deseos** con la lista de funciones experimentales y «Meine smarte Welt» |
 
 **Ventana del dispositivo** (pulsa una fila) con secciones tipo acordeón: Información · Comentario (editable) · Renombrar (con la lista de entidades de HA afectadas) · Firmware · Bindings · Funciones · Entidades (copiar al portapapeles para automatizaciones y scripts) · Fabrics (incl. compartir con otro ecosistema) · Diagnóstico (comprobar accesibilidad, volver a entrevistar) · Eliminar.
 
@@ -105,7 +126,7 @@ show_network: true             # categoría «Red» (mapa de red)
 show_functions: true
 show_images: true             # imágenes de dispositivos (origen: ver «Imágenes de dispositivos»)
 # image_base: /local/devices  # carpeta de imágenes propia en lugar de zigbee2mqtt.io
-show_bridge: true             # categoría «Servidor»
+show_bridge: true             # categoría «Ajustes» (engranaje)
 default_tab: devices          # devices | battery | updates | functions | fabrics | bindings | network | bridge
 max_rows: 0                   # 0 = todas, si no «mostrar más»
 zoom: 1
@@ -187,7 +208,7 @@ actions:
 
 Matter Manager puede enviar mensajes al **Notification Center**, independiente, que los recoge, los ordena por urgencia y los entrega. La conexión es **opcional**: sin el Notification Center no ocurre nada – ni errores ni mensajes en el registro. El transporte es el bus de eventos de Home Assistant (interfaz «esquema 1», sin MQTT). No se envían credenciales.
 
-Se controla en **Servidor (engranaje) → Notification Center** o en el diálogo **Configurar**: un interruptor principal y un interruptor por tipo de mensaje, ordenados por urgencia (primero los críticos). Por defecto: todo activado. Los tipos desactivados no se envían; los mensajes abiertos de ese tipo los cierra el propio Notification Center. Si el Notification Center no está instalado, los interruptores siguen siendo utilizables y la tarjeta lo indica. Con `read_only: true` los interruptores desaparecen.
+Se controla en **Ajustes (engranaje) → Notification Center** o en el diálogo **Configurar**: un interruptor principal y un interruptor por tipo de mensaje, ordenados por urgencia (primero los críticos). Por defecto: desde 1.3.0 el interruptor principal está **desactivado** – activas el Notification Center en los ajustes. Los tipos de mensaje vienen preseleccionados (todos activados). Los tipos desactivados no se envían; los mensajes abiertos de ese tipo los cierra el propio Notification Center. Si el Notification Center no está instalado, los interruptores siguen siendo utilizables y la tarjeta lo indica. Con `read_only: true` los interruptores desaparecen.
 
 | Tipo de mensaje | Urgencia | Cuándo | Se cierra |
 |---|---|---|---|
@@ -202,7 +223,7 @@ Se controla en **Servidor (engranaje) → Notification Center** o en el diálogo
 Notas:
 
 - Al arrancar solo se notifica el **estado inicial** (sin push); después, exactamente un mensaje por cambio de estado. Se aplican los umbrales de batería existentes de las opciones; no hay umbrales nuevos.
-- Cada mensaje lleva el dispositivo como asunto (para que el Notification Center pueda filtrar más adelante por dispositivo). La integración proporciona los textos en cinco idiomas (alemán, inglés, neerlandés, francés, español) una sola vez al registrarse.
+- Cada mensaje lleva el dispositivo como asunto (para que el Notification Center pueda filtrar más adelante por dispositivo). La integración proporciona los textos en siete idiomas (serbio cirílico y latino, alemán, inglés, neerlandés, francés, español) una sola vez al registrarse.
 - Los eventos `matter_manager_*` de Home Assistant se mantienen sin cambios e independientes.
 - **Estado de las pruebas:** la conexión se probó con un bus de eventos simulado y en un navegador sin interfaz, **no con un Notification Center real ni en hardware real**.
 
@@ -212,7 +233,7 @@ Notas:
 
 ## Indicador de versión y aviso de actualización
 
-La versión instalada aparece en tres lugares: en la tarjeta, en **Servidor (engranaje) → Versión de la app**, en la parte superior del editor gráfico de la tarjeta y en el diálogo **Configurar** de la integración. Al arrancar y después cada 12 horas, la integración consulta a GitHub (`api.github.com`, última versión publicada o, en su defecto, la etiqueta de versión más alta) si se ha publicado una versión más reciente. Si la hay, se resalta en color: borde naranja y aviso en la sección, una «↑» naranja en el icono del engranaje, un cuadro de advertencia en el editor y un aviso en el diálogo Configurar. La actualización en sí se hace como siempre mediante HACS. **Comprobar ahora** lanza la consulta de inmediato. Si GitHub no es accesible, aparece «Comprobación no posible»; la tarjeta sigue funcionando sin cambios.
+La versión instalada aparece en tres lugares: en la tarjeta, en **Ajustes (engranaje) → Versión de la app**, en la parte superior del editor gráfico de la tarjeta y en el diálogo **Configurar** de la integración. Al arrancar y después cada 12 horas, la integración consulta a GitHub (`api.github.com`, última versión publicada o, en su defecto, la etiqueta de versión más alta) si se ha publicado una versión más reciente. Si la hay, se resalta en color: borde naranja y aviso en la sección, una «↑» naranja en el icono del engranaje, un cuadro de advertencia en el editor y un aviso en el diálogo Configurar. La actualización en sí se hace como siempre mediante HACS. **Comprobar ahora** lanza la consulta de inmediato. Si GitHub no es accesible, aparece «Comprobación no posible»; la tarjeta sigue funcionando sin cambios.
 
 Si las versiones de la tarjeta y de la integración difieren (caché del navegador obsoleta), también se marca en naranja.
 
@@ -228,9 +249,25 @@ Todas las acciones de escritura (renombrar, comentarios, eliminar, conmutar func
 
 Los interruptores del Notification Center solo los puede cambiar un **administrador** mediante WebSocket; el tipo de mensaje se comprueba contra la lista de tipos conocidos. Los mensajes solo contienen nombres de dispositivos y valores como el nivel de batería.
 
+## Funciones experimentales y opiniones
+
+Todas las funciones están activas: no tienes que activar nada antes. Lo que aún no está confirmado con hardware real lleva en la tarjeta la insignia naranja **«Experimental»** con una breve nota. La lista completa con pasos de prueba concretos está en **[EXPERIMENTELL.md](EXPERIMENTELL.md)** (en alemán) y en la tarjeta en **Ajustes → Opinión y deseos**.
+
+¿Algo te funciona (o no)? Danos tu opinión con **✓ / ✕** en la insignia, abre una [issue](https://github.com/Meine-smarte-Welt/matter_manager/issues) (con la versión de Home Assistant, el dispositivo y la versión de la integración, sin credenciales, direcciones IP ni nombres) o usa el [sistema de tickets](https://meinesmartewelt.de/meine-tickets) para ayuda individual. Una opinión no marca automáticamente una función como «probada»: eso se decide tras la prueba.
+
+## Privacidad
+
+- **Opiniones (desde 1.3.0):** la tarjeta no envía nada por sí sola. **✓** muestra primero lo que se enviará (proyecto, versión, clave de la función, versión de Home Assistant) y lo envía tras «Enviar» a `https://feedback.meinesmartewelt.de/`. **✕**, «Dar tu opinión» y «Proponer una idea» abren la página feedback.meinesmartewelt.de en una ventana: **la página solo se carga tras un clic** y no se envía nada antes de «Enviar» en la página. No se envían automáticamente nombres, ID de entidades, direcciones ni registros.
+- Las funciones que ya valoraste en esta versión se guardan en tus **datos de usuario de Home Assistant** (clave `matter_manager_feedback`, por usuario, en todos los dispositivos), no fuera.
+- Los enlaces de «Meine smarte Welt» (YouTube, Facebook, Instagram, TikTok, GitHub, blog, tickets, apoyar) solo se abren en una pestaña nueva tras un clic.
+- La comprobación de versión consulta `api.github.com`; las imágenes de dispositivos vienen de `zigbee2mqtt.io` (desactivable, ver [Funciones](#funciones)).
+
 ## Limitaciones conocidas
 
-- **La versión 1.2.0 solo se ha probado con datos simulados y un Matter Server simulado, no en hardware real.** Se desarrolló contra la interfaz WebSocket documentada de python-matter-server.
+- **La versión 1.3.0 solo se probó con datos simulados, un Matter Server simulado y una página de opiniones simulada, no con hardware real.** Se desarrolló según la interfaz WebSocket documentada de python-matter-server. Lo que aún no está confirmado figura en [EXPERIMENTELL.md](EXPERIMENTELL.md).
+- **Botones de opinión:** la tarjeta detecta que se envió un aviso de problema (✕) porque la página de opiniones se carga una segunda vez tras el envío. No se probó con la página real feedback.meinesmartewelt.de.
+- **Serbio:** traducción de la pull request #9, no revisada por mí. Los textos nuevos de 1.3.0 (experimental, opiniones) y el README corto no están revisados por hablantes nativos.
+- **Categoría «Ajustes»:** la apariencia y mostrar/ocultar categorías siguen en el editor gráfico de la tarjeta, no en la pestaña.
 - **Mapa de red:** La estructura es una **aproximación** a partir de las tablas de vecinos (Thread) o del punto de acceso (Wi-Fi), no una vista exacta de rutas, y solo se ha probado con datos simulados – **sin probar en hardware real**. Los routers aparecen en su mejor camino hacia el leader. Los routers externos (p. ej. border routers de Apple o Google) solo aparecen si figuran en una tabla de vecinos. Los dispositivos finales en reposo sin tabla de vecinos quedan en «Sin asignar». Asignar un dispositivo a su dirección Thread requiere que el Matter Server entregue la dirección de hardware de la interfaz (diagnóstico general).
 - **Entrada de la barra lateral y búsqueda:** el comportamiento del campo de búsqueda (el foco se mantiene al escribir, sin atajos de Home Assistant) se comprobó en un navegador Chromium sin interfaz, no en un móvil ni en la aplicación de Home Assistant. La entrada de la barra lateral no se ha probado en un Home Assistant real.
 - **Notification Center:** la conexión solo se probó con un bus de eventos simulado, no con un Notification Center real.
@@ -248,7 +285,7 @@ Los interruptores del Notification Center solo los puede cambiar un **administra
 ## Solución de problemas
 
 - **Tarjeta no encontrada:** vacía la caché del navegador; comprueba en Ajustes → Paneles → Recursos si existe `/matter_manager/…` (añadir a mano en modo YAML).
-- **«Matter Server no conectado»:** comprueba la dirección en **Reconfigurar**. La conexión se restablece automáticamente; **Servidor → Mantenimiento → Reconectar** la fuerza de inmediato.
+- **«Matter Server no conectado»:** comprueba la dirección en **Reconfigurar**. La conexión se restablece automáticamente; **Ajustes → Mantenimiento → Reconectar** la fuerza de inmediato.
 - **«Versión del Matter Server demasiado antigua»:** actualiza el Matter Server (esquema de API 8 o posterior).
 - **Sin valor de señal:** solo lo informan los dispositivos Wi-Fi y Thread; algunos dispositivos no lo proporcionan.
 - **«Sin conexión con la integración»:** ¿está cargada la integración? ¿Es correcto `entry_id`?
@@ -259,6 +296,7 @@ Los interruptores del Notification Center solo los puede cambiar un **administra
 
 | Versión | Cambio |
 |---|---|
+| **1.3.0** | Nuevo: insignia **«Experimental»** con ✓/✕ en cada función aún no confirmada (desaparece tras tu opinión hasta la próxima versión), categoría **«Ajustes»** (antes «Servidor») con «Dar tu opinión», «Proponer una idea», la lista de funciones experimentales y «Meine smarte Welt»; **serbio** latino y cirílico (pull request #9, con el texto correcto para «Matter Server inaccesible»); nota de suscripción y apoyo en la configuración y Configurar; [EXPERIMENTELL.md](EXPERIMENTELL.md). Corregido: `sr-Latn` se acortaba a `sr` en la tarjeta. Solo probado con datos simulados y en un navegador headless, no con hardware real; Notification Center desactivado por defecto. |
 | **1.2.0** | Corregido: **con muchos dispositivos (probado con 97) la lista saltaba al principio cada segundo**, de modo que no se podía elegir un dispositivo desplazándose hacia abajo. Causa: la tarjeta se redibujaba por completo con cada mensaje del Matter Server y devolvía a la vista, con `focus()`, un campo de selección usado antes. Ahora la tarjeta solo aplica las diferencias (como en Zigbee2MQTT Manager 1.3.1), se redibuja como máximo cada 2 segundos y conserva la posición de desplazamiento y el foco. Nuevo: categoría **Red** con mapa de red para Thread, Wi-Fi y Ethernet (zoom, arrastre, listas de conexiones, `show_network`, `color_icon_network`); chips de estadística **Thread** y **Wi-Fi** como filtros. Probado solo con datos simulados y en un navegador headless, no en hardware real |
 | **1.1.1** | Nuevo: **entrada propia en la barra lateral** con nombre libre (por defecto «Matter Manager», hasta 40 caracteres; se puede ocultar) en el diálogo Configurar; así, con varias entradas ya no aparecen dos entradas idénticas. **Español** (integración, tarjeta, README). README con banderas, capturas de pantalla y enlace a la entrada del blog. Corregido: en el campo de búsqueda de la vista de dispositivos, la tarjeta ya no sustituye el campo al escribir, así que en el móvil el teclado ya no se cierra tras cada letra y en el escritorio el campo conserva el foco; así, la letra siguiente tampoco acaba ya en los atajos de Home Assistant («e» = entidades). Solo se probó con datos simulados y en un navegador sin interfaz, no en hardware real |
 | **1.1.0** | Nuevo: **comentarios** en la ventana del dispositivo (editables, con búsqueda, solo modificables por administradores); conexión opcional con el **Notification Center** (interfaz «esquema 1» a través del bus de eventos): tipos de mensaje servidor inaccesible, dispositivo sin conexión, batería crítica/baja, actualización de firmware, dispositivo nuevo/eliminado; interruptor principal e interruptor por tipo de mensaje en la tarjeta (Servidor → Notification Center) y en el diálogo Configurar, ordenados por urgencia. Corregido: al escribir en campos de entrada de la tarjeta (p. ej. «e» en el campo de nombre) ya no se activan los atajos de Home Assistant, como la búsqueda de entidades. Cambiado: el registro de dispositivos se consulta sin `device_registry.devices`, que desaparece a partir de Home Assistant 2027.9. Solo probado con datos simulados, no con un Notification Center real ni en hardware real |
