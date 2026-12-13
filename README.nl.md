@@ -29,6 +29,7 @@ Beheer Matter-apparaten zonder Home Assistant te verlaten: apparaten, batterijen
 
 ## Inhoud
 
+- [Nieuw in 1.3.1](#nieuw-in-131)
 - [Nieuw in 1.3.0](#nieuw-in-130)
 - [Functies](#functies)
 - [Vereisten](#vereisten)
@@ -48,6 +49,12 @@ Beheer Matter-apparaten zonder Home Assistant te verlaten: apparaten, batterijen
 - [Problemen oplossen](#problemen-oplossen)
 - [Versiegeschiedenis](#versiegeschiedenis)
 - [Bestandsintegriteit](#bestandsintegriteit-hash-opmerkingen)
+
+## Nieuw in 1.3.1
+
+- **Gecontroleerd (niet meer experimenteel):** netwerkkaart, functies tonen en schakelen, apparaatafbeeldingen, fabric-verbinding verwijderen, meldingen naar het Notification Center („werkt”-feedback bij 1.3.0, geen open fout).
+- Nog experimenteel: bindings, apparaat toevoegen, delen met een ander ecosysteem, zijbalk, Servisch.
+- Alleen met testgegevens en feedback van de community getest.
 
 ## Nieuw in 1.3.0
 
@@ -296,6 +303,7 @@ Werkt iets bij jou (of niet)? Geef feedback via **✓ / ✕** op de badge, open 
 
 | Versie | Wijziging |
 |---|---|
+| **1.3.1** | Gecontroleerd: netwerkkaart, functies, apparaatafbeeldingen, fabric verwijderen, Notification Center (niet meer experimenteel). |
 | **1.3.0** | Nieuw: badge **„Experimenteel”** met ✓/✕ bij elke nog niet bevestigde functie (verdwijnt na feedback tot de volgende versie), categorie **„Instellingen”** (voorheen „Server”) met „Feedback geven”, „Wens voorstellen”, lijst van alle experimentele functies en „Meine smarte Welt”; **Servisch** Latijns en Cyrillisch (pull request #9, aangevuld met de juiste tekst voor „Matter Server niet bereikbaar”); verwijzing naar abonneren en steunen bij instellen en Configureren; [EXPERIMENTELL.md](EXPERIMENTELL.md). Opgelost: `sr-Latn` werd in de kaart ingekort tot `sr`. Alleen getest met gesimuleerde gegevens en in een headless browser, niet op echte hardware; Notification Center standaard uit. |
 | **1.2.0** | Opgelost: **Bij veel apparaten (getest met 97) sprong de apparatenlijst elke seconde terug naar boven**, zodat je niet door omlaag te scrollen een apparaat kon kiezen. Oorzaak: de kaart tekende zich bij elk bericht van de Matter Server volledig opnieuw en haalde een eerder gebruikt keuzeveld met `focus()` terug in beeld. Nu verwerkt de kaart alleen nog verschillen (zoals in Zigbee2MQTT Manager 1.3.1), tekent hoogstens elke 2 seconden en behoudt scrollpositie en focus. Nieuw: categorie **Netwerk** met netwerkkaart voor Thread, wifi en Ethernet (zoom, slepen, verbindingslijsten, `show_network`, `color_icon_network`); statistiekchips **Thread** en **Wifi** als filter. Alleen getest met gesimuleerde gegevens en in een headless browser, niet op echte hardware |
 | **1.1.1** | Nieuw: **eigen item in de zijbalk** met vrij te kiezen naam (standaard „Matter Manager”, maximaal 40 tekens, uit te schakelen) in het dialoogvenster Configureren; bij meerdere items zijn er zo geen twee gelijk ogende items meer. **Spaans** (integratie, kaart, README). README met vlaggen, schermafbeeldingen en link naar het blogbericht. Opgelost: in het zoekveld van het apparatenoverzicht vervangt de kaart het invoerveld niet meer tijdens het typen – op de telefoon sluit het toetsenbord niet meer na elke letter, op de desktop behoudt het veld de focus; zo komt de volgende letter ook niet meer bij de sneltoetsen van Home Assistant terecht („e” = entiteiten). Alleen getest met gesimuleerde gegevens en in een headless browser, niet op echte hardware |

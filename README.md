@@ -31,6 +31,7 @@ Matter-Geräte verwalten, ohne Home Assistant zu verlassen: Geräte, Batterien, 
 
 ## Inhalt
 
+- [Neu in 1.3.1](#neu-in-131)
 - [Neu in 1.3.0](#neu-in-130)
 - [Funktionsumfang](#funktionsumfang)
 - [Voraussetzungen](#voraussetzungen)
@@ -50,6 +51,12 @@ Matter-Geräte verwalten, ohne Home Assistant zu verlassen: Geräte, Batterien, 
 - [Fehlerbehebung](#fehlerbehebung)
 - [Versionshistorie](#versionshistorie)
 - [Datei-Integrität](#datei-integrität-hash-kommentare)
+
+## Neu in 1.3.1
+
+- **Geprüft (nicht mehr experimentell):** Netzwerkkarte, Funktionen anzeigen und schalten, Gerätebilder, Fabric-Verbindung entfernen, Meldungen an das Notification Center (Rückmeldungen „funktioniert“ zu 1.3.0, kein Fehler offen).
+- Weiter experimentell: Bindings, Gerät hinzufügen, Freigeben für weiteres Ökosystem, Seitenleiste, Serbisch.
+- Nur gegen Testdaten und Community-Rückmeldungen geprüft.
 
 ## Neu in 1.3.0
 
@@ -298,6 +305,7 @@ Funktioniert etwas bei Dir (oder nicht)? Gib Rückmeldung über **✓ / ✕** am
 
 | Version | Änderung |
 |---|---|
+| **1.3.1** | Geprüft: Netzwerkkarte, Funktionen, Gerätebilder, Fabric entfernen, Notification Center (nicht mehr experimentell). |
 | **1.3.0** | Neu: Badge **„Experimentell“** mit ✓/✕ an jeder noch nicht bestätigten Funktion (verschwindet nach Rückmeldung bis zur nächsten Version), Kategorie **„Einstellungen“** (bisher „Server“) mit „Rückmeldung geben“, „Wunsch vorschlagen“, Liste aller experimentellen Funktionen und „Meine smarte Welt“; **Serbisch** Latein und Kyrillisch (Pull Request #9, ergänzt um den richtigen Text für „Matter Server nicht erreichbar“); Abo- und Unterstützen-Hinweis in Einrichtung und Konfigurieren; [EXPERIMENTELL.md](EXPERIMENTELL.md). Behoben: `sr-Latn` wurde in der Karte zu `sr` gekürzt. Nur mit simulierten Daten und im Headless-Browser geprüft, nicht an echter Hardware; Notification Center standardmäßig aus. |
 | **1.2.0** | Behoben: **Die Geräteliste sprang bei vielen Geräten (getestet mit 97) im Sekundentakt nach oben**, sodass man kein Gerät durch Herunterscrollen auswählen konnte. Ursache: Die Karte zeichnete sich bei jeder Meldung des Matter Servers komplett neu und holte dabei ein zuvor benutztes Auswahlfeld per `focus()` zurück ins Bild. Jetzt gleicht die Karte nur noch Unterschiede ab (wie im Zigbee2MQTT Manager 1.3.1), zeichnet höchstens alle 2 Sekunden und behält Scroll-Position und Fokus. Neu: Kategorie **Netzwerk** mit Netzwerkkarte für Thread, WLAN und Ethernet (Zoom, Ziehen, Verbindungslisten, `show_network`, `color_icon_network`); Statistik-Chips **Thread** und **WLAN** als Filter. Nur mit simulierten Daten und im Headless-Browser geprüft, nicht an echter Hardware |
 | **1.1.1** | Neu: **eigener Eintrag in der Seitenleiste** mit frei wählbarem Namen (Standard „Matter Manager“, bis 40 Zeichen, abschaltbar) im Dialog Konfigurieren; bei mehreren Einträgen gibt es so nicht mehr zwei gleich aussehende Einträge. **Spanisch** (Integration, Karte, README). README mit Flaggen, Screenshots und Link zum Blogbeitrag. Behoben: Im Suchfeld der Geräteübersicht ersetzt die Karte das Eingabefeld beim Tippen nicht mehr – auf dem Handy schließt sich die Tastatur nicht mehr nach jedem Buchstaben, am Desktop behält das Feld den Fokus; dadurch landet der nächste Buchstabe auch nicht mehr bei den Tastenkürzeln von Home Assistant („e“ = Entitäten). Nur mit simulierten Daten und im Headless-Browser geprüft, nicht an echter Hardware |
@@ -316,7 +324,7 @@ JSON-Dateien haben keine Kommentare. Ihre SHA-256-Hashes (über die komplette Da
 | Datei | SHA-256 |
 |---|---|
 | `hacs.json` | `e719b176c5b44ea120e0d895d0719225612e43ab3ca6f462f98793383909ff5a` |
-| `custom_components/matter_manager/manifest.json` | `282cd5f924f76286720cb9c445878d7af10a42fe8d7553903fd8be310dce4bbc` |
+| `custom_components/matter_manager/manifest.json` | `2b40557d8c8f679c1c3e845816fa318f2eb998f0b5f77b632b12a0a124505843` |
 | `custom_components/matter_manager/strings.json` | `1d3ee393f334edcface7600ae5a149c79bc2e26389aca076a53acfecaa6ccbf2` |
 | `custom_components/matter_manager/icons.json` | `6737652d58ff71ed9df9eecfde362f6a0f62d7b2b7243d985e1f06020e3c9eb5` |
 | `custom_components/matter_manager/translations/de.json` | `1d3ee393f334edcface7600ae5a149c79bc2e26389aca076a53acfecaa6ccbf2` |

@@ -29,6 +29,7 @@ Manage Matter devices without leaving Home Assistant: devices, batteries, firmwa
 
 ## Contents
 
+- [New in 1.3.1](#new-in-131)
 - [New in 1.3.0](#new-in-130)
 - [Features](#features)
 - [Requirements](#requirements)
@@ -48,6 +49,12 @@ Manage Matter devices without leaving Home Assistant: devices, batteries, firmwa
 - [Troubleshooting](#troubleshooting)
 - [Version history](#version-history)
 - [File integrity](#file-integrity-hash-comments)
+
+## New in 1.3.1
+
+- **Verified (no longer experimental):** network map, show and switch functions, device images, remove fabric connection, messages to the Notification Center (“works” feedback for 1.3.0, no open error).
+- Still experimental: bindings, add device, share with another ecosystem, sidebar entry, Serbian.
+- Tested against test data and community feedback only.
 
 ## New in 1.3.0
 
@@ -296,6 +303,7 @@ Does something work for you (or not)? Give feedback via **✓ / ✕** on the bad
 
 | Version | Change |
 |---|---|
+| **1.3.1** | Verified: network map, functions, device images, remove fabric, Notification Center (no longer experimental). |
 | **1.3.0** | New: **“Experimental”** badge with ✓/✕ on every feature not confirmed yet (disappears after feedback until the next version), **“Settings”** category (formerly “Server”) with “Give feedback”, “Request a feature”, list of all experimental features and “Meine smarte Welt”; **Serbian** Latin and Cyrillic (pull request #9, plus the correct text for “Matter Server unreachable”); subscribe and support note in setup and Configure; [EXPERIMENTELL.md](EXPERIMENTELL.md). Fixed: `sr-Latn` was shortened to `sr` in the card. Only tested with simulated data and in a headless browser, not on real hardware; Notification Center off by default. |
 | **1.2.0** | Fixed: **With many devices (tested with 97) the device list jumped back to the top every second**, so a device could not be picked by scrolling down. Cause: the card redrew itself completely on every message from the Matter server and pulled a previously used select field back into view with `focus()`. The card now only applies differences (as in Zigbee2MQTT Manager 1.3.1), redraws at most every 2 seconds and keeps scroll position and focus. New: category **Network** with a network map for Thread, Wi-Fi and Ethernet (zoom, drag, connection lists, `show_network`, `color_icon_network`); statistic chips **Thread** and **Wi-Fi** as filters. Tested only with simulated data and in a headless browser, not on real hardware |
 | **1.1.1** | New: **own sidebar entry** with a freely selectable name (default “Matter Manager”, up to 40 characters, can be disabled) in the Configure dialog; with several entries you no longer get two identical-looking entries. **Spanish** (integration, card, README). README with flags, screenshots and a link to the blog post. Fixed: in the search field of the device overview the card no longer replaces the input while typing – on a phone the keyboard no longer closes after every letter, on desktop the field keeps its focus; as a result the next letter no longer ends up in the Home Assistant shortcuts (“e” = entities). Only tested with simulated data and in a headless browser, not on real hardware |

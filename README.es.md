@@ -29,6 +29,7 @@ Gestiona dispositivos Matter sin salir de Home Assistant: dispositivos, batería
 
 ## Contenido
 
+- [Novedades en 1.3.1](#novedades-en-131)
 - [Novedades en 1.3.0](#novedades-en-130)
 - [Funciones](#funciones)
 - [Requisitos](#requisitos)
@@ -48,6 +49,12 @@ Gestiona dispositivos Matter sin salir de Home Assistant: dispositivos, batería
 - [Solución de problemas](#solución-de-problemas)
 - [Historial de versiones](#historial-de-versiones)
 - [Integridad de los archivos](#integridad-de-los-archivos-comentarios-hash)
+
+## Novedades en 1.3.1
+
+- **Verificadas (ya no experimentales):** mapa de red, mostrar y conmutar funciones, imágenes de dispositivos, eliminar conexión fabric, mensajes al Notification Center (comentarios «funciona» para 1.3.0, sin error abierto).
+- Siguen experimentales: vínculos, añadir dispositivo, compartir con otro ecosistema, entrada de la barra lateral, serbio.
+- Probado solo con datos de prueba y comentarios de la comunidad.
 
 ## Novedades en 1.3.0
 
@@ -296,6 +303,7 @@ Todas las funciones están activas: no tienes que activar nada antes. Lo que aú
 
 | Versión | Cambio |
 |---|---|
+| **1.3.1** | Verificadas: mapa de red, funciones, imágenes de dispositivos, eliminar fabric, Notification Center (ya no experimentales). |
 | **1.3.0** | Nuevo: insignia **«Experimental»** con ✓/✕ en cada función aún no confirmada (desaparece tras tu opinión hasta la próxima versión), categoría **«Ajustes»** (antes «Servidor») con «Dar tu opinión», «Proponer una idea», la lista de funciones experimentales y «Meine smarte Welt»; **serbio** latino y cirílico (pull request #9, con el texto correcto para «Matter Server inaccesible»); nota de suscripción y apoyo en la configuración y Configurar; [EXPERIMENTELL.md](EXPERIMENTELL.md). Corregido: `sr-Latn` se acortaba a `sr` en la tarjeta. Solo probado con datos simulados y en un navegador headless, no con hardware real; Notification Center desactivado por defecto. |
 | **1.2.0** | Corregido: **con muchos dispositivos (probado con 97) la lista saltaba al principio cada segundo**, de modo que no se podía elegir un dispositivo desplazándose hacia abajo. Causa: la tarjeta se redibujaba por completo con cada mensaje del Matter Server y devolvía a la vista, con `focus()`, un campo de selección usado antes. Ahora la tarjeta solo aplica las diferencias (como en Zigbee2MQTT Manager 1.3.1), se redibuja como máximo cada 2 segundos y conserva la posición de desplazamiento y el foco. Nuevo: categoría **Red** con mapa de red para Thread, Wi-Fi y Ethernet (zoom, arrastre, listas de conexiones, `show_network`, `color_icon_network`); chips de estadística **Thread** y **Wi-Fi** como filtros. Probado solo con datos simulados y en un navegador headless, no en hardware real |
 | **1.1.1** | Nuevo: **entrada propia en la barra lateral** con nombre libre (por defecto «Matter Manager», hasta 40 caracteres; se puede ocultar) en el diálogo Configurar; así, con varias entradas ya no aparecen dos entradas idénticas. **Español** (integración, tarjeta, README). README con banderas, capturas de pantalla y enlace a la entrada del blog. Corregido: en el campo de búsqueda de la vista de dispositivos, la tarjeta ya no sustituye el campo al escribir, así que en el móvil el teclado ya no se cierra tras cada letra y en el escritorio el campo conserva el foco; así, la letra siguiente tampoco acaba ya en los atajos de Home Assistant («e» = entidades). Solo se probó con datos simulados y en un navegador sin interfaz, no en hardware real |

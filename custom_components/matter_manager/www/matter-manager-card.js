@@ -1,4 +1,4 @@
-// SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): ea03803c409a76d907d6303e9ba4d2d57bd7ee4ce6c54f1b8ae5c4582fca231f
+// SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): dd64aa651c5903fc9dadfed78bc0b5531607163ecf338e5d4d5f3372f92dfdc1
 /**
  * matter-manager-card
  * -------------------
@@ -49,7 +49,7 @@
  * Kartentyp: custom:matter-manager-card
  */
 
-const CARD_VERSION = "1.3.0";
+const CARD_VERSION = "1.3.1";
 // Höchstlänge eines Kommentars (muss zu COMMENT_MAX_LENGTH in const.py passen)
 const COMMENT_MAX = 1000;
 const RELEASES_URL = "https://github.com/Meine-smarte-Welt/matter_manager/releases";
@@ -1867,22 +1867,12 @@ const EXP_GRUPPEN = {
   integration: { de: "Integration", en: "Integration", nl: "Integratie", fr: "Intégration", es: "Integración", sr: "Интеграција", "sr-Latn": "Integracija" },
 };
 const EXPERIMENTAL = [
-  { key: "network_map", since: "1.2.0", gruppe: EXP_GRUPPEN.views, ort: "Netzwerk",
-    label: { de: "Netzwerkkarte (Thread, WLAN, Ethernet)", en: "Network map (Thread, Wi-Fi, Ethernet)", nl: "Netwerkkaart (Thread, wifi, ethernet)", fr: "Carte réseau (Thread, Wi-Fi, Ethernet)", es: "Mapa de red (Thread, Wi-Fi, Ethernet)", sr: "Мапа мреже (Thread, Wi-Fi, Ethernet)", "sr-Latn": "Mapa mreže (Thread, Wi-Fi, Ethernet)" } },
-  { key: "functions", since: "1.0.3", gruppe: EXP_GRUPPEN.views, ort: "Funktionen, Geräte-Popup",
-    label: { de: "Funktionen anzeigen und Ein/Aus schalten", en: "Show functions and switch on/off", nl: "Functies tonen en aan/uit schakelen", fr: "Afficher les fonctions et allumer/éteindre", es: "Mostrar funciones y encender/apagar", sr: "Приказ функција и укључивање/искључивање", "sr-Latn": "Prikaz funkcija i uključivanje/isključivanje" } },
-  { key: "device_images", since: "1.0.3", gruppe: EXP_GRUPPEN.views, ort: "",
-    label: { de: "Gerätebilder (Bildbibliothek)", en: "Device images (image library)", nl: "Apparaatafbeeldingen (beeldbibliotheek)", fr: "Images des appareils (bibliothèque)", es: "Imágenes de dispositivos (biblioteca)", sr: "Слике уређаја (библиотека)", "sr-Latn": "Slike uređaja (biblioteka)" } },
   { key: "bindings", since: "1.0.1", gruppe: EXP_GRUPPEN.commands, ort: "Bindings, Geräte-Popup",
     label: { de: "Bindings anlegen und lösen", en: "Create and remove bindings", nl: "Bindings maken en verwijderen", fr: "Créer et supprimer des liaisons", es: "Crear y eliminar vinculaciones", sr: "Прављење и уклањање повезивања", "sr-Latn": "Pravljenje i uklanjanje povezivanja" } },
   { key: "commission", since: "1.0.1", gruppe: EXP_GRUPPEN.commands, ort: "Einstellungen → Gerät hinzufügen",
     label: { de: "Gerät hinzufügen (Setup-Code)", en: "Add device (setup code)", nl: "Apparaat toevoegen (setupcode)", fr: "Ajouter un appareil (code de configuration)", es: "Añadir dispositivo (código de configuración)", sr: "Додавање уређаја (код за подешавање)", "sr-Latn": "Dodavanje uređaja (kod za podešavanje)" } },
   { key: "share_fabric", since: "1.0.1", gruppe: EXP_GRUPPEN.commands, ort: "Geräte-Popup → Fabrics",
     label: { de: "Für weiteres Ökosystem freigeben (Pairing-Fenster)", en: "Share with another ecosystem (pairing window)", nl: "Delen met een ander ecosysteem (koppelvenster)", fr: "Partager avec un autre écosystème (fenêtre d’appairage)", es: "Compartir con otro ecosistema (ventana de emparejamiento)", sr: "Дељење са другим екосистемом (прозор за упаривање)", "sr-Latn": "Deljenje sa drugim ekosistemom (prozor za uparivanje)" } },
-  { key: "remove_fabric", since: "1.0.1", gruppe: EXP_GRUPPEN.commands, ort: "Fabrics",
-    label: { de: "Fabric-Verbindung entfernen", en: "Remove fabric connection", nl: "Fabric-verbinding verwijderen", fr: "Supprimer une connexion fabric", es: "Eliminar conexión fabric", sr: "Уклањање fabric везе", "sr-Latn": "Uklanjanje fabric veze" } },
-  { key: "notification_center", since: "1.1.0", gruppe: EXP_GRUPPEN.integration, ort: "Einstellungen → Notification Center",
-    label: { de: "Meldungen an das Notification Center", en: "Messages to the Notification Center", nl: "Meldingen naar het Notification Center", fr: "Messages vers le Notification Center", es: "Mensajes al Notification Center", sr: "Поруке у Notification Center", "sr-Latn": "Poruke u Notification Center" } },
   { key: "sidebar_panel", since: "1.1.1", gruppe: EXP_GRUPPEN.integration, ort: "",
     label: { de: "Eintrag in der Seitenleiste", en: "Sidebar entry", nl: "Item in de zijbalk", fr: "Entrée dans la barre latérale", es: "Entrada en la barra lateral", sr: "Ставка у бочној траци", "sr-Latn": "Stavka u bočnoj traci" } },
   { key: "serbian", since: "1.3.0", gruppe: EXP_GRUPPEN.integration, ort: "",
@@ -2368,7 +2358,7 @@ class MatterManagerCard extends HTMLElement {
   // ----------------------------------------------------------------- Rückmeldung (seit 1.3.0)
   // Zeile mit Badge „Experimentell“ und Hinweis. Nach einer Rückmeldung in dieser Version entfällt sie (0.11).
   _expLine(key, ort) {
-    if (this._fbShown.has(key)) return "";
+    if (this._fbShown.has(key) || !EXPERIMENTAL.some((f) => f.key === key)) return "";
     return `<div class="exp-line"><span class="msw-slot" data-msw="${esc(key)}" data-msw-ort="${esc(ort)}"></span><span class="exp-hint">${esc(this._t("exp_hint"))}</span></div>`;
   }
 

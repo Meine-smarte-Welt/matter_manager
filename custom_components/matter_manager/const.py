@@ -1,10 +1,10 @@
-# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): 94829e2bae1f54fdd5c28f07dc9f1bb009bb7c4ce706d7e69d3fde7929fb1caf
+# SHA256 (Inhalt ab Zeile 2, d.h. dieser Datei ohne diese erste Zeile): c44e7bea7b76942a7aa96f8cd38606e6965b32c3ec9537dad9c751d4f8ea6c30
 """Konstanten für Matter Manager."""
 
 from datetime import timedelta
 
 DOMAIN = "matter_manager"
-VERSION = "1.3.0"
+VERSION = "1.3.1"
 
 CONF_URL = "url"
 CONF_SIDEBAR_ENABLED = "sidebar_enabled"
@@ -90,14 +90,9 @@ FEEDBACK_URL = "https://feedback.meinesmartewelt.de/"
 # Hardware bestätigt. Sie sind aktiv und tragen in der Karte das Badge „Experimentell“.
 # Schlüsselgleich mit EXPERIMENTAL in der Karte und mit EXPERIMENTELL.md.
 EXPERIMENTAL_FEATURES: dict[str, str] = {
-    "network_map": "1.2.0",
-    "functions": "1.0.3",
-    "device_images": "1.0.3",
     "bindings": "1.0.1",
     "commission": "1.0.1",
     "share_fabric": "1.0.1",
-    "remove_fabric": "1.0.1",
-    "notification_center": "1.1.0",
     "sidebar_panel": "1.1.1",
     "serbian": "1.3.0",
 }

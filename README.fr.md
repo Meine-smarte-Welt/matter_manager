@@ -29,6 +29,7 @@ Gérer les appareils Matter sans quitter Home Assistant : appareils, batteries, 
 
 ## Sommaire
 
+- [Nouveautés de la 1.3.1](#nouveautés-de-la-131)
 - [Nouveautés de la 1.3.0](#nouveautés-de-la-130)
 - [Fonctionnalités](#fonctionnalités)
 - [Prérequis](#prérequis)
@@ -48,6 +49,12 @@ Gérer les appareils Matter sans quitter Home Assistant : appareils, batteries, 
 - [Dépannage](#dépannage)
 - [Historique des versions](#historique-des-versions)
 - [Intégrité des fichiers](#intégrité-des-fichiers-commentaires-de-hachage)
+
+## Nouveautés de la 1.3.1
+
+- **Vérifiées (plus expérimentales) :** carte réseau, affichage et commande des fonctions, images des appareils, suppression d'une connexion fabric, messages vers le Notification Center (retours « ça marche » pour 1.3.0, aucune erreur ouverte).
+- Toujours expérimentales : liaisons, ajout d'appareil, partage vers un autre écosystème, entrée de la barre latérale, serbe.
+- Testé uniquement avec des données de test et les retours de la communauté.
 
 ## Nouveautés de la 1.3.0
 
@@ -296,6 +303,7 @@ Quelque chose fonctionne chez toi (ou pas) ? Donne ton retour via **✓ / ✕** 
 
 | Version | Modification |
 |---|---|
+| **1.3.1** | Vérifiées : carte réseau, fonctions, images des appareils, suppression de fabric, Notification Center (plus expérimentales). |
 | **1.3.0** | Nouveau : badge **« Expérimental »** avec ✓/✕ sur chaque fonction pas encore confirmée (disparaît après un retour jusqu'à la prochaine version), catégorie **« Paramètres »** (anciennement « Serveur ») avec « Donner un retour », « Proposer une idée », la liste des fonctions expérimentales et « Meine smarte Welt » ; **serbe** latin et cyrillique (pull request #9, avec le bon texte pour « Matter Server injoignable ») ; note abonnement et soutien dans la configuration et Configurer ; [EXPERIMENTELL.md](EXPERIMENTELL.md). Corrigé : `sr-Latn` était raccourci en `sr` dans la carte. Testé uniquement avec des données simulées et dans un navigateur headless, pas sur du matériel réel ; Notification Center désactivé par défaut. |
 | **1.2.0** | Corrigé : **avec de nombreux appareils (testé avec 97), la liste remontait en haut chaque seconde**, ce qui empêchait de choisir un appareil en faisant défiler vers le bas. Cause : la carte se redessinait entièrement à chaque message du Matter Server et ramenait dans la vue, via `focus()`, un champ de sélection utilisé auparavant. La carte n'applique désormais que les différences (comme dans Zigbee2MQTT Manager 1.3.1), se redessine au plus toutes les 2 secondes et conserve la position de défilement et le focus. Nouveau : catégorie **Réseau** avec carte du réseau pour Thread, Wi-Fi et Ethernet (zoom, glisser, listes de connexions, `show_network`, `color_icon_network`) ; puces de statistiques **Thread** et **Wi-Fi** comme filtres. Testé uniquement avec des données simulées et dans un navigateur headless, pas sur du matériel réel |
 | **1.1.1** | Nouveau : **entrée propre dans la barre latérale** avec un nom libre (par défaut « Matter Manager », 40 caractères maximum, désactivable) dans la boîte de dialogue Configurer ; avec plusieurs entrées, on n'obtient plus deux entrées identiques. **Espagnol** (intégration, carte, README). README avec drapeaux, captures d'écran et lien vers l'article de blog. Corrigé : dans le champ de recherche de la vue des appareils, la carte ne remplace plus le champ pendant la saisie – sur téléphone, le clavier ne se ferme plus après chaque lettre, sur ordinateur le champ garde le focus ; la lettre suivante n'atteint ainsi plus les raccourcis de Home Assistant (« e » = entités). Testé uniquement avec des données simulées et dans un navigateur sans interface, pas sur du matériel réel |
@@ -314,7 +322,7 @@ Les fichiers JSON n'ont pas de commentaires. Leurs hachages SHA-256 (sur le fich
 | Fichier | SHA-256 |
 |---|---|
 | `hacs.json` | `e719b176c5b44ea120e0d895d0719225612e43ab3ca6f462f98793383909ff5a` |
-| `custom_components/matter_manager/manifest.json` | `282cd5f924f76286720cb9c445878d7af10a42fe8d7553903fd8be310dce4bbc` |
+| `custom_components/matter_manager/manifest.json` | `2b40557d8c8f679c1c3e845816fa318f2eb998f0b5f77b632b12a0a124505843` |
 | `custom_components/matter_manager/strings.json` | `1d3ee393f334edcface7600ae5a149c79bc2e26389aca076a53acfecaa6ccbf2` |
 | `custom_components/matter_manager/icons.json` | `6737652d58ff71ed9df9eecfde362f6a0f62d7b2b7243d985e1f06020e3c9eb5` |
 | `custom_components/matter_manager/translations/de.json` | `1d3ee393f334edcface7600ae5a149c79bc2e26389aca076a53acfecaa6ccbf2` |
